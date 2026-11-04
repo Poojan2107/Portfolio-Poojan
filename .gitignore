@@ -16,6 +16,7 @@ dist-ssr
 .me-mode-profile/
 .email-rewrite-work/
 .commit-audit-*.json
+commit-report-*.txt
 *.docx
 ~$*
 

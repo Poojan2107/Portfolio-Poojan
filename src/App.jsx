@@ -1,273 +1,157 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Dossier from './components/Dossier';
-import Philosophy from './components/Philosophy';
-import TechStack from './components/TechStack';
-import Education from './components/Education';
-import Missions from './components/Missions';
-import Projects from './components/Projects';
-import Playbook from './components/Playbook';
-import Contact from './components/Contact';
-import ReactiveBackground from './components/ReactiveBackground';
+import { useState, useEffect } from 'react';
+import IntroScreen from './components/ten-studio/IntroScreen';
+import Header from './components/ten-studio/Header';
+import ComicBook from './components/ten-studio/ComicBook';
+import SideRails from './components/ten-studio/SideRails';
+import YearsDrawer from './components/ten-studio/YearsDrawer';
+import AboutModal from './components/ten-studio/AboutModal';
+import CaseStudyModal from './components/ten-studio/CaseStudyModal';
 import ResumeModal from './components/ResumeModal';
-import { PERSONAL_DETAILS } from './constants';
+import { sound } from './utils/audio';
+
+const SPREADS_DATA = [
+  {
+    id: 'cover',
+    romanOrNum: 'COVER',
+    year: '2024–2028',
+    label: 'PROLOGUE',
+    caption: 'TEN YEARS AWAY... A COMIC OF A TRUE STORY, OURS. POOJAN P. SHRIVASTAV EDITION.',
+  },
+  {
+    id: 'genesis',
+    romanOrNum: 'YEAR 0',
+    year: '2024',
+    label: 'THE GENESIS',
+    caption: 'YEAR 0: ADMITTED TO B.TECH ARTIFICIAL INTELLIGENCE @ GIT. MASTERING ALGORITHMS & SYSTEMS.',
+  },
+  {
+    id: 'openbridge',
+    romanOrNum: 'YEAR 1',
+    year: '2025',
+    label: 'OPENBRIDGE',
+    caption: 'YEAR 1: RUNNER-UP AT BUILD WITH AI AHMEDABAD (GOOGLE FOR DEVELOPERS ECOSYSTEM).',
+  },
+  {
+    id: 'karyaup',
+    romanOrNum: 'YEAR 2',
+    year: '2026',
+    label: 'KARYAUP SAAS',
+    caption: 'YEAR 2: PRIMARY CONTRIBUTOR (~96% POST-JOIN COMMITS), KAI STREAMING AGENT & ANALYTICS HQ.',
+  },
+  {
+    id: 'agency',
+    romanOrNum: 'YEAR 2.5',
+    year: '2026',
+    label: 'AGENCY & FREELANCE',
+    caption: 'YEAR 2: 13 UTOPIA CLIENT TITANS (FORMX, AIA, NAVKAR) + TRAVEBIE 19-INTENT GEMINI ENGINE.',
+  },
+  {
+    id: 'dossier',
+    romanOrNum: 'EPILOGUE',
+    year: '2026+',
+    label: 'DOSSIER & CONTACT',
+    caption: 'EPILOGUE: TECHNICAL ARSENAL, COMPLETE SYSTEM SPECS & TRANSMISSION DISPATCH.',
+  },
+];
 
 function App() {
-  const [activeTech, setActiveTech] = useState(null);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [isAudioMuted, setIsAudioMuted] = useState(false);
+  const [currentSpread, setCurrentSpread] = useState(0);
+
+  // Modals state
+  const [isYearsOpen, setIsYearsOpen] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [activeCaseStudy, setActiveCaseStudy] = useState(null);
+
+  const handleEnter = (withSound) => {
+    setIsAudioMuted(!withSound);
+    setHasEntered(true);
+  };
+
+  const handleToggleAudio = () => {
+    sound.init();
+    const nextState = !isAudioMuted;
+    setIsAudioMuted(nextState);
+    sound.setMuted(nextState);
+    if (!nextState) {
+      sound.playClick();
+      sound.startAmbient();
+    } else {
+      sound.stopAmbient();
+    }
+  };
+
+  const handleSpreadChange = (newIndex) => {
+    if (newIndex >= 0 && newIndex < SPREADS_DATA.length) {
+      setCurrentSpread(newIndex);
+    }
+  };
 
   return (
-    <div className="App">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <ReactiveBackground />
-        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
-        <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+    <div className="ten-app-container">
+      {/* Intro Overlay */}
+      {!hasEntered && <IntroScreen onEnter={handleEnter} />}
 
-        {/* Left Persistent Socials */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          style={{
-            position: 'fixed',
-            left: '40px',
-            bottom: '0',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '2rem',
-            zIndex: 1000,
-            mixBlendMode: 'difference'
-          }}
-          className="side-rail"
-        >
-          <a href={PERSONAL_DETAILS.social.github} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: '1.2rem', transition: 'transform 0.3s' }} className="hover:scale-125">
-            <FaGithub />
-          </a>
-          <a href={PERSONAL_DETAILS.social.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: '1.2rem', transition: 'transform 0.3s' }} className="hover:scale-125">
-            <FaLinkedin />
-          </a>
-          <div style={{ width: '1px', height: '100px', background: 'rgba(255,255,255,0.4)', marginTop: '0.5rem' }}></div>
-        </motion.div>
+      {/* Main Comic Studio Experience */}
+      <div className={`ten-main-layout ${hasEntered ? 'is-active' : 'is-hidden'}`}>
+        {/* Glow vignette perimeter */}
+        <div className="ten-vignette-glow" />
 
-        {/* Right Persistent Email */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          style={{
-            position: 'fixed',
-            right: '40px',
-            bottom: '0',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '2rem',
-            zIndex: 1000,
-            mixBlendMode: 'difference'
-          }}
-          className="side-rail"
-        >
-          <a
-            href={`mailto:${PERSONAL_DETAILS.email}`}
-            style={{
-              color: '#fff',
-              fontFamily: 'var(--font-code)',
-              fontSize: '0.8rem',
-              letterSpacing: '2px',
-              writingMode: 'vertical-rl',
-              textDecoration: 'none',
-              transition: 'transform 0.3s'
-            }}
-            className="hover:-translate-y-2"
-          >
-            {PERSONAL_DETAILS.email}
-          </a>
-          <div style={{ width: '1px', height: '100px', background: 'rgba(255,255,255,0.4)', marginTop: '0.5rem' }}></div>
-        </motion.div>
+        {/* Top Header */}
+        <Header
+          onOpenYears={() => setIsYearsOpen(true)}
+          onOpenAbout={() => setIsAboutOpen(true)}
+          onOpenResume={() => setIsResumeOpen(true)}
+          isAudioMuted={isAudioMuted}
+          onToggleAudio={handleToggleAudio}
+        />
 
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
-        <Projects activeTech={activeTech} />
-        <Missions />
-        <Dossier />
-        <Philosophy />
-        <TechStack setActiveTech={setActiveTech} />
-        <Playbook />
-        <Education />
-        <Contact />
+        {/* Side Typography Rails */}
+        <SideRails
+          currentSpread={currentSpread}
+          totalSpreads={SPREADS_DATA.length}
+          spreadsData={SPREADS_DATA}
+          onPrev={() => handleSpreadChange(currentSpread - 1)}
+          onNext={() => handleSpreadChange(currentSpread + 1)}
+        />
 
-        <div
-          style={{
-            width: '100%',
-            background: 'transparent',
-            padding: '4rem 0',
-            overflow: 'hidden',
-            position: 'relative',
-            display: 'flex',
-            alignItems: 'center',
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2rem, 5vw, 4rem)',
-            fontWeight: '900',
-            whiteSpace: 'nowrap',
-            textTransform: 'uppercase',
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-            maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)'
-          }}
-        >
-          <motion.div
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ ease: 'linear', duration: 28, repeat: Infinity }}
-            style={{
-              display: 'flex',
-              gap: '2rem',
-              color: 'transparent',
-              WebkitTextStroke: '1px rgba(255,255,255,0.35)'
-            }}
-          >
-            <span>FULL STACK · AI STUDENT</span>
-            <span style={{ color: '#fff', WebkitTextStroke: '0' }}>·</span>
-            <span>KARYAUP · 13 UTOPIA</span>
-            <span style={{ color: '#fff', WebkitTextStroke: '0' }}>·</span>
-            <span>FORMX · AIA · NAVKAR</span>
-            <span style={{ color: '#fff', WebkitTextStroke: '0' }}>·</span>
-            <span>FULL STACK · AI STUDENT</span>
-            <span style={{ color: '#fff', WebkitTextStroke: '0' }}>·</span>
-            <span>KARYAUP · 13 UTOPIA</span>
-            <span style={{ color: '#fff', WebkitTextStroke: '0' }}>·</span>
-            <span>FORMX · AIA · NAVKAR</span>
-            <span style={{ color: '#fff', WebkitTextStroke: '0' }}>·</span>
-          </motion.div>
-        </div>
+        {/* Main 3D Comic Book Reader */}
+        <ComicBook
+          currentSpread={currentSpread}
+          onSpreadChange={handleSpreadChange}
+          spreadsData={SPREADS_DATA}
+          onOpenCaseStudy={(slug) => setActiveCaseStudy(slug)}
+          onOpenResume={() => setIsResumeOpen(true)}
+        />
 
-        <footer
-          style={{
-            padding: '6rem 0 4rem 0',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            background: 'var(--bg-primary)',
-            position: 'relative',
-            overflow: 'hidden'
-          }}
-        >
-          <div style={{ textAlign: 'center', marginBottom: '6rem', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-code)', color: '#666', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8vw' }}>
-              Available for internships &amp; full-time opportunities
-            </p>
+        {/* Modals & Drawers */}
+        <YearsDrawer
+          isOpen={isYearsOpen}
+          onClose={() => setIsYearsOpen(false)}
+          currentSpread={currentSpread}
+          onSelectSpread={(idx) => handleSpreadChange(idx)}
+          spreadsData={SPREADS_DATA}
+        />
 
-            <motion.div
-              initial="idle"
-              whileHover="hover"
-              style={{ position: 'relative', width: '100vw', display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer' }}
-            >
-              <motion.div
-                variants={{
-                  idle: { opacity: 0, scale: 0.8, letterSpacing: '0vw' },
-                  hover: { opacity: 1, scale: 1, letterSpacing: '0.5vw' }
-                }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                style={{
-                  position: 'absolute',
-                  zIndex: 1,
-                  color: 'var(--accent-primary)',
-                  fontFamily: 'var(--font-code)',
-                  fontSize: 'clamp(0.8rem, 1.5vw, 2rem)',
-                  fontWeight: 'bold',
-                  textTransform: 'uppercase',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                Let&apos;s build something that ships
-              </motion.div>
+        <AboutModal
+          isOpen={isAboutOpen}
+          onClose={() => setIsAboutOpen(false)}
+          onOpenResume={() => setIsResumeOpen(true)}
+        />
 
-              <motion.h1
-                variants={{ idle: { y: 0 }, hover: { y: '-3vw' } }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                style={{
-                  fontSize: '14vw',
-                  fontWeight: '900',
-                  margin: 0,
-                  lineHeight: 0.75,
-                  fontFamily: 'var(--font-display)',
-                  color: '#ffffff',
-                  letterSpacing: '-1vw',
-                  position: 'absolute',
-                  clipPath: 'polygon(0 0%, 100% 0%, 100% 50%, 0% 50%)',
-                  whiteSpace: 'nowrap',
-                  userSelect: 'none',
-                  zIndex: 2
-                }}
-              >
-                POOJAN
-              </motion.h1>
+        <CaseStudyModal
+          projectSlug={activeCaseStudy}
+          isOpen={Boolean(activeCaseStudy)}
+          onClose={() => setActiveCaseStudy(null)}
+        />
 
-              <motion.h1
-                variants={{ idle: { y: 0 }, hover: { y: '3vw' } }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                style={{
-                  fontSize: '14vw',
-                  fontWeight: '900',
-                  margin: 0,
-                  lineHeight: 0.75,
-                  fontFamily: 'var(--font-display)',
-                  color: 'transparent',
-                  WebkitTextStroke: '2px rgba(255,255,255,0.4)',
-                  letterSpacing: '-1vw',
-                  position: 'relative',
-                  zIndex: 2,
-                  clipPath: 'polygon(0 50%, 100% 50%, 100% 100%, 0% 100%)',
-                  whiteSpace: 'nowrap',
-                  userSelect: 'none'
-                }}
-              >
-                POOJAN
-              </motion.h1>
-            </motion.div>
-          </div>
-
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '1600px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              borderTop: '1px solid rgba(255,255,255,0.1)',
-              padding: '3rem 4rem 0 4rem',
-              color: '#666',
-              fontFamily: 'var(--font-code)',
-              flexWrap: 'wrap',
-              gap: '2rem'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <span style={{ width: '10px', height: '10px', background: '#fff', borderRadius: '50%' }}></span>
-              <p style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>© {new Date().getFullYear()} Poojan Shrivastav</p>
-            </div>
-
-            <motion.button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              whileHover={{ y: -5, color: '#fff' }}
-              style={{ color: '#888', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '0.9rem', letterSpacing: '2px', fontWeight: 'bold', transition: 'color 0.3s' }}
-            >
-              BACK TO TOP ↑
-            </motion.button>
-          </div>
-        </footer>
-
-        <style>{`
-          @media (max-width: 900px) {
-            .side-rail { display: none !important; }
-          }
-        `}</style>
-      </motion.div>
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
+      </div>
     </div>
   );
 }

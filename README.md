@@ -1,16 +1,46 @@
-# React + Vite
+# Poojan P. Shrivastav — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio for **Poojan P. Shrivastav** — full-stack developer & AI applications builder.
 
-Currently, two official plugins are available:
+**Live:** [https://poojan.runs-on.dev/](https://poojan.runs-on.dev/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- React 18 + Vite 7
+- Content modules in `src/content/` (edit facts there; visuals deferred)
+- Deploy: Vercel (canonical) · optional `gh-pages`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev      # local
+npm run build    # production → dist/
+npm run preview  # preview dist
+npm run lint     # eslint src (see eslint.config.js ignores)
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Content & policy
+
+| Doc | Purpose |
+|-----|---------|
+| `docs/SHOW_DONT_SHOW.md` | What is public vs omitted |
+| `docs/LOCKED_DECISIONS.md` | Locked product decisions |
+| `docs/CONTENT_MODULES.md` | Content file map |
+| `docs/SEO.md` | Sitemap / robots / GEO / AEO |
+| `docs/STATUS.md` | What’s done vs deferred (visuals) |
+
+## SEO endpoints
+
+- `/sitemap.xml`
+- `/robots.txt`
+- `/llms.txt`
+
+## Structure
+
+```
+src/content/     # source of truth for copy
+src/components/  # section UI
+src/constants/resume.json
+public/          # static assets + SEO files
+```

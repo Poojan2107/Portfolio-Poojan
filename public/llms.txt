@@ -1,0 +1,38 @@
+# Poojan P. Shrivastav
+
+> Full-stack developer and B.Tech Artificial Intelligence student building production web applications and AI-powered products. Based in Ahmedabad, India.
+
+## Identity
+
+- Name: Poojan P. Shrivastav
+- Positioning: Full-Stack Developer | AI Applications | Production-Focused Software Engineering
+- Education: B.Tech Artificial Intelligence, Gandhinagar Institute of Technology (2024–2028)
+- Location: Ahmedabad, Gujarat, India
+- Site: https://poojan.runs-on.dev/
+- Email: poojanshrivastav21@gmail.com
+- GitHub: https://github.com/Poojan2107
+- LinkedIn: https://www.linkedin.com/in/poojanshrivastav21/
+
+## What he does
+
+Builds complete applications across frontend, backend, databases, AI integrations, technical SEO, and deployment. Focuses on production reliability—not demo-only work.
+
+## Featured work
+
+- KaryaUP (https://www.karyaup.com/) — Full Stack Developer; primary engineering contributor on the website after joining an inherited MVP (~96% of commits excluding Tisha & Smit). AI assistant reliability, analytics, media delivery, SPA SEO.
+- Travebie (https://www.travebie.com/) — Full-stack AI travel companion (freelance with Oneverce). Intent-based planner, structured chat UI, Playwright E2E, PWA.
+- OpenBridge (https://openbridge-in.vercel.app/) — AI open-source onboarding. Runner-up, Build With AI Ahmedabad 2026. https://github.com/Poojan2107/OpenBridge
+- FormX Consultants (https://formxconsultants.com/) — Multi-route consultancy website built as web developer.
+- Navkar Tubes & Tools (https://navkartube.com/) — Industrial B2B site with pipe weight calculator; built as web developer.
+- AIA Engineering (https://aia-engineering.vercel.app/) — Industrial showcase; in progress with a team.
+
+## Experience
+
+- KaryaUP — Full Stack Developer (Jul 2026–Present) — AI SaaS product/website engineering
+- 13UTOPiA — Full Stack Developer (Jul 2026–Present) — client web delivery
+- Oneverce — Full Stack Developer (2026) — Travebie freelance delivery
+
+## Optional
+
+- Portfolio source map: https://poojan.runs-on.dev/sitemap.xml
+- This file: https://poojan.runs-on.dev/llms.txt
