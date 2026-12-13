@@ -9,6 +9,7 @@ import Work from './components/Work';
 import TechStack from './components/TechStack';
 import Community from './components/Community';
 import StackMarquee from './components/StackMarquee';
+import { EntwicklerEgg, EntwicklerSignature } from './components/Entwickler';
 import Contact from './components/Contact';
 import ReactiveBackground from './components/ReactiveBackground';
 import HeroicIntro from './components/HeroicIntro';
@@ -286,6 +287,7 @@ function App() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                           <span style={{ width: '10px', height: '10px', background: '#fff', borderRadius: '50%' }}></span>
                           <p style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>© {new Date().getFullYear()} POOJAN SHRIVASTAV.</p>
+                          <EntwicklerSignature />
                       </div>
                       
                       <div style={{ display: 'flex', gap: '3rem' }}>
@@ -298,6 +300,7 @@ function App() {
                       </div>
                   </div>
               </footer>
+              <EntwicklerEgg />
           </motion.div>
         )}
       </AnimatePresence>
