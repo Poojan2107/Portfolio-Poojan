@@ -29,7 +29,7 @@ export const ABOUT = {
   now: {
     label: 'Now',
     title: 'Full-Stack Developer',
-    detail: 'KaryaUP and 13 UTOPiA',
+    detail: 'KaryaUp and 13UTOPiA',
   },
   degree: {
     label: 'Studying',
@@ -156,7 +156,7 @@ export const CAPABILITIES = [
 
 export const EXPERIENCE = [
   {
-    org: 'KaryaUP',
+    org: 'KaryaUp',
     url: 'https://www.karyaup.com/',
     role: 'Full-Stack Developer',
     period: 'Jul 2026 — Present',
@@ -171,7 +171,7 @@ export const EXPERIENCE = [
     logos: ['react', 'nodejs', 'express', 'mongodb', 'aws', 'openai'],
   },
   {
-    org: '13 UTOPiA',
+    org: '13UTOPiA',
     url: 'https://13utopia.com/',
     role: 'Full-Stack Developer',
     roleNote: 'Joined as Developer Intern',
@@ -215,9 +215,9 @@ export const EDUCATION = [
 // Listed-company clients (e.g. AIA Engineering): text only, no screenshots, logos or links; use `scope` instead.
 export const CASE_STUDIES = [
   {
-    title: 'KaryaUP',
+    title: 'KaryaUp',
     tagline: 'All-in-one business management platform with an AI agent',
-    context: 'Full-Stack Developer · KaryaUP',
+    context: 'Full-Stack Developer · KaryaUp',
     status: 'Live',
     body: 'I\'m the main engineer on the product website. It runs on AWS in multiple languages, with a blog platform and admin editor, first-party analytics, region-aware pricing, and an AI assistant that streams its answers.',
     logos: ['react', 'nodejs', 'mongodb', 'aws', 'openai'],
@@ -228,9 +228,9 @@ export const CASE_STUDIES = [
   {
     title: 'AIA Engineering',
     tagline: 'Corporate website rebuild for a listed industrial manufacturer',
-    context: 'Client work · 13 UTOPiA',
+    context: 'Client work · 13UTOPiA',
     status: 'Client project',
-    body: 'Built from scratch at 13 UTOPiA, from Figma designs to production-ready Next.js pages. I owned the site architecture and navigation, the Home, Quarry and Mining sections, the AI assistant interface, and a page structure designed for search and AI answer engines.',
+    body: 'Built from scratch at 13UTOPiA, from Figma designs to production-ready Next.js pages. I owned the site architecture and navigation, the Home, Quarry and Mining sections, the AI assistant interface, and a page structure designed for search and AI answer engines.',
     scope: ['Figma → Next.js App Router', 'Navigation & mega-menu architecture', 'Home, Quarry & Mining sections', 'AI assistant interface', 'SEO · AEO · GEO structure', 'Responsive enterprise layouts'],
     logos: ['nextjs', 'typescript', 'react', 'tailwind', 'figma'],
     featured: true,
@@ -286,7 +286,7 @@ export const SHIPPED_SITES = [
   { name: 'Zersey', sector: 'Fashion e-commerce', url: 'https://zersey.in/' },
   { name: 'The Diet Diary', sector: 'Nutrition & health', url: 'https://thedietdiary.in/' },
   { name: 'Valeris Taxes', sector: 'US tax advisory', url: 'https://valeris-taxes.vercel.app/' },
-  { name: '13 UTOPiA', sector: 'Digital agency', url: 'https://13utopia.com/' },
+  { name: '13UTOPiA', sector: 'Digital agency', url: 'https://13utopia.com/' },
   { name: 'parArc Design Studio', sector: 'Architecture & interiors', url: 'https://www.pararcdesignstudio.in/' },
   { name: 'OneVerce Solutions', sector: 'Web & AI agency', url: 'https://www.onevercesolution.in/' },
   { name: 'Keshav Clothing', sector: 'Streetwear e-commerce', url: 'https://keshavclothing.com/' },

@@ -10,7 +10,7 @@
       "linkedin": "https://www.linkedin.com/in/poojanshrivastav21/",
       "github": "https://github.com/Poojan2107"
     },
-    "summary": "Full-stack developer and B.Tech Artificial Intelligence student building AI-powered products and web platforms. Full-Stack Developer at KaryaUP, a business management SaaS, and at 13 UTOPiA, a digital marketing and web development agency; co-founder of the Oneverce web and AI studio. Experienced across React and Next.js frontends, Node.js APIs, SQL and NoSQL databases, LLM integration and AWS."
+    "summary": "Full-stack developer and B.Tech Artificial Intelligence student building AI-powered products and web platforms. Full-Stack Developer at KaryaUp, a business management SaaS, and at 13UTOPiA, a digital marketing and web development agency; co-founder of the Oneverce web and AI studio. Experienced across React and Next.js frontends, Node.js APIs, SQL and NoSQL databases, LLM integration and AWS."
   },
   "skills": {
     "languages": [
@@ -78,7 +78,7 @@
   },
   "experience": [
     {
-      "company": "KaryaUP",
+      "company": "KaryaUp",
       "position": "Full-Stack Developer",
       "period": "Jul 2026 – Present",
       "location": "Ahmedabad",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "company": "13 UTOPiA",
+      "company": "13UTOPiA",
       "position": "Full-Stack Developer (joined as Developer Intern)",
       "period": "Jul 2026 – Present",
       "location": "Ahmedabad",
@@ -113,7 +113,7 @@
   ],
   "projects": [
     {
-      "name": "KaryaUP",
+      "name": "KaryaUp",
       "period": "Jul 2026 – Present",
       "link": "https://www.karyaup.com",
       "tech": "React, Node.js, Express, MongoDB, AWS (S3, CloudFront)",
