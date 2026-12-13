@@ -38,7 +38,7 @@ ${exp.bullets.map(b => `• ${b}`).join('\n')}
 
 PROJECTS
 ${resumeData.projects.map(proj => `
-${proj.name} | ${proj.period} (${proj.link})
+${proj.name} | ${proj.period}${proj.link ? ` (${proj.link})` : ''}
 Tech Stack: ${proj.tech}
 • ${proj.description}
 `).join('\n')}

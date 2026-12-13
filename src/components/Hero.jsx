@@ -1,6 +1,7 @@
+import { PERSONAL_DETAILS } from '../constants';
 import { motion } from 'framer-motion';
 
-const Hero = () => {
+const Hero = ({ onOpenResume }) => {
   return (
     <section
       id="home"
@@ -105,7 +106,7 @@ const Hero = () => {
               marginBottom: '1.5rem',
             }}
           >
-            Full Stack Developer
+            Full-Stack Product Engineer · AI
           </motion.p>
 
           {/* Name */}
@@ -193,8 +194,19 @@ const Hero = () => {
               padding: '0 1rem',
             }}
           >
-            Building full-stack web applications and AI-powered software.
+            {PERSONAL_DETAILS.headline}
           </motion.p>
+
+          <motion.div
+            className="hero-cta"
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.9, delay: 0.55 } },
+            }}
+          >
+            <a className="hero-cta__primary" href="#work">View my work</a>
+            <button type="button" className="hero-cta__secondary" onClick={onOpenResume}>Resume</button>
+          </motion.div>
         </motion.div>
       </div>
     </section>

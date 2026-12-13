@@ -30,8 +30,8 @@ const ScrambleText = ({ text }) => {
             setDisplayText(text);
           }
           iteration += 1;
-        }, 30);
-    }, 500);
+        }, 20);
+    }, 150);
 
     return () => {
         clearTimeout(timeout);
@@ -58,16 +58,23 @@ const HeroicIntro = ({ onComplete }) => {
     // Phase 1: Text locked
     // Phase 2: Snap screen open
 
-    const t1 = setTimeout(() => setPhase(1), 1600); 
-    const t2 = setTimeout(() => setPhase(2), 2400); 
-    const t3 = setTimeout(() => {
-        document.body.style.overflow = 'auto'; 
+    const finish = () => {
+        document.body.style.overflow = 'auto';
         onComplete();
-    }, 3800);
+    };
+    const t1 = setTimeout(() => setPhase(1), 1300);
+    const t2 = setTimeout(() => setPhase(2), 1700);
+    const t3 = setTimeout(finish, 2500);
+
+    // Any click, key or scroll skips the intro.
+    const skip = () => finish();
+    const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    skipEvents.forEach((e) => window.addEventListener(e, skip, { once: true }));
 
     return () => {
         document.body.style.overflow = 'auto';
         clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
+        skipEvents.forEach((e) => window.removeEventListener(e, skip));
     };
   }, [onComplete]);
 
@@ -165,22 +172,6 @@ const HeroicIntro = ({ onComplete }) => {
                     }}
                 />
 
-                {/* Floating Data Points */}
-                {[...Array(6)].map((_, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: Math.random() * 100 - 50 + 'vw', y: Math.random() * 100 - 50 + 'vh' }}
-                        animate={{ 
-                            opacity: [0, 0.2, 0],
-                            y: ['-10vh', '10vh']
-                        }}
-                        transition={{ duration: 3 + Math.random() * 2, repeat: Infinity, delay: i * 0.5 }}
-                        style={{ position: 'absolute', fontFamily: 'var(--font-code)', fontSize: '0.65rem', color: '#fff' }}
-                    >
-                        0x{Math.random().toString(16).slice(2, 6).toUpperCase()}
-                    </motion.div>
-                ))}
-
                 {/* Decorative Screen Corners */}
                 <div style={{ position: 'absolute', top: '40px', left: '40px', width: '20px', height: '20px', borderLeft: '1px solid rgba(255,255,255,0.2)', borderTop: '1px solid rgba(255,255,255,0.2)' }}></div>
                 <div style={{ position: 'absolute', top: '40px', right: '40px', width: '20px', height: '20px', borderRight: '1px solid rgba(255,255,255,0.2)', borderTop: '1px solid rgba(255,255,255,0.2)' }}></div>
@@ -254,10 +245,8 @@ const HeroicIntro = ({ onComplete }) => {
                             textAlign: 'left'
                        }}
                     >
-                       <span>{'>'} INITIALIZING_KERNEL... [OK]</span>
-                       <span>{'>'} ESTABLISHING_CORE_UPLINK... [100%]</span>
-                       <span>{'>'} OPTIMIZING_AI_PROTOCOLS... [ACTIVE]</span>
-                       <span style={{ color: '#ffffff', marginTop: '0.3rem', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '0.3rem' }}>{'>'} ACCESS_GRANTED: POOJAN_P_SHRIVASTAV</span>
+                       <span>Full-Stack Product Engineer</span>
+                       <span>B.Tech in Artificial Intelligence · Ahmedabad</span>
                     </motion.div>
                 </motion.div>
             </motion.div>

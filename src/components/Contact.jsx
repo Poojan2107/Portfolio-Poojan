@@ -6,7 +6,6 @@ import { PERSONAL_DETAILS } from '../constants';
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('');
-  const [coords, setCoords] = useState({ lat: '23.0225', lng: '72.5714' });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,14 +41,6 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleMouseMove = (e) => {
-    const xSkew = (e.clientX / window.innerWidth - 0.5) * 0.01;
-    const ySkew = (e.clientY / window.innerHeight - 0.5) * 0.01;
-    setCoords({
-        lat: (23.0225 + ySkew).toFixed(4),
-        lng: (72.5714 + xSkew).toFixed(4)
-    });
-  };
 
   const inputStyle = {
     width: '100%',
@@ -68,7 +59,6 @@ const Contact = () => {
   return (
     <section 
         id="contact" 
-        onMouseMove={handleMouseMove}
         style={{ 
             position: 'relative', 
             padding: '10rem 0 5rem 0', 
@@ -92,11 +82,6 @@ const Contact = () => {
             style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}
           >
             <div style={{ position: 'relative' }}>
-                {/* Live Uplink Coordinates */}
-                <div style={{ position: 'absolute', top: '-4rem', left: 0, fontFamily: 'var(--font-code)', fontSize: '0.7rem', color: 'var(--accent-primary)', display: 'flex', gap: '2rem', opacity: 0.6 }}>
-                    <span>UP-LINKED: {coords.lat}° N / {coords.lng}° E</span>
-                    <span>SIGNAL: STABLE</span>
-                </div>
 
                <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 6rem)', fontWeight: '900', color: '#fff', lineHeight: 0.9, letterSpacing: '-3px', fontFamily: 'var(--font-display)', marginBottom: '2rem' }}>
                   LET'S BUILD <br/>
@@ -108,18 +93,18 @@ const Contact = () => {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontFamily: 'var(--font-code)' }}>
-               <div style={{ fontSize: '0.7rem', color: '#444' }}>// NODE_ADDRESS</div>
+               <div style={{ fontSize: '0.7rem', color: '#444' }}>Email</div>
                <a href={`mailto:${PERSONAL_DETAILS.email}`} style={{ fontSize: '1.5rem', color: '#fff', textDecoration: 'none', position: 'relative', display: 'inline-block', width: 'fit-content' }} className="hover-underline">
                  {PERSONAL_DETAILS.email}
                </a>
                 <div style={{ display: 'flex', gap: '2rem', marginTop: '1rem' }}>
                     <div>
-                         <div style={{ fontSize: '0.6rem', color: '#444' }}>[ LOCATION ]</div>
+                         <div style={{ fontSize: '0.6rem', color: '#444' }}>Location</div>
                          <p style={{ fontSize: '1rem', color: '#666' }}>{PERSONAL_DETAILS.location}</p>
                     </div>
                     <div>
-                         <div style={{ fontSize: '0.6rem', color: '#444' }}>[ STATUS ]</div>
-                         <p style={{ fontSize: '1rem', color: '#666' }}>OPEN_FOR_COLLAB</p>
+                         <div style={{ fontSize: '0.6rem', color: '#444' }}>Availability</div>
+                         <p style={{ fontSize: '1rem', color: '#666' }}>Open to opportunities</p>
                     </div>
                 </div>
 
@@ -257,10 +242,10 @@ const Contact = () => {
              </motion.button>
 
              {status === 'success' && (
-                 <p style={{ color: '#aaa', fontFamily: 'var(--font-code)' }}>[ SYSTEM ] Message delivered successfully.</p>
+                 <p style={{ color: '#aaa', fontFamily: 'var(--font-code)' }}>Message sent. I'll get back to you soon.</p>
              )}
              {status === 'error' && (
-                 <p style={{ color: '#ff4444', fontFamily: 'var(--font-code)' }}>[ ERROR ] Transmission failed. Please contact me via email.</p>
+                 <p style={{ color: '#ff4444', fontFamily: 'var(--font-code)' }}>Something went wrong. Please email me directly.</p>
              )}
 
           </motion.form>

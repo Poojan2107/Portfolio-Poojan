@@ -1,13 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from 'react-icons/fa';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Work from './components/Work';
 import TechStack from './components/TechStack';
-import Education from './components/Education';
-import Missions from './components/Missions';
-import Projects from './components/Projects';
-import Playbook from './components/Playbook';
+import Community from './components/Community';
+import StackMarquee from './components/StackMarquee';
 import Contact from './components/Contact';
 import ReactiveBackground from './components/ReactiveBackground';
 import HeroicIntro from './components/HeroicIntro';
@@ -55,24 +56,23 @@ const SectionBrackets = () => {
 };
 
 function App() {
-  const [activeTech, setActiveTech] = useState(null);
-  const [showIntro, setShowIntro] = useState(true);
+  // Play the intro once per browser session, and never for reduced-motion users.
+  const [showIntro, setShowIntro] = useState(() =>
+    !sessionStorage.getItem('introSeen') &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const endIntro = useCallback(() => {
+    sessionStorage.setItem('introSeen', '1');
+    setShowIntro(false);
+  }, []);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
-  useEffect(() => {
-    const originalTitle = document.title;
-    const handleVisibilityChange = () => {
-      document.title = document.hidden ? "Call upon the hero! 🦸‍♂️" : originalTitle;
-    };
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
-  }, []);
 
   return (
     <div className="App">
        <AnimatePresence mode='wait'>
         {showIntro ? (
-          <HeroicIntro key="intro" onComplete={() => setShowIntro(false)} />
+          <HeroicIntro key="intro" onComplete={endIntro} />
         ) : (
           <motion.div
             key="content"
@@ -158,74 +158,25 @@ function App() {
               </motion.div>
 
               <div style={{ position: 'relative' }}>
-                <Hero />
+                <Hero onOpenResume={() => setIsResumeOpen(true)} />
               </div>
 
-              <div style={{ position: 'relative' }}>
-                <TechStack setActiveTech={setActiveTech} />
-              </div>
+              <About />
 
-              <div style={{ position: 'relative' }}>
-                <Education />
-              </div>
+              <Experience />
 
-              <div style={{ position: 'relative' }}>
-                <Missions />
-              </div>
+              <Work />
 
-              <div style={{ position: 'relative' }}>
-                <Projects activeTech={activeTech} />
-              </div>
+              <TechStack />
 
-              <div style={{ position: 'relative' }}>
-                <Playbook />
-              </div>
+              <Community />
 
               <div style={{ position: 'relative' }}>
                 <Contact />
               </div>
               
-              {/* Infinite Scrolling Marquee Pattern */}
-              <div style={{ 
-                  width: '100%', 
-                  background: 'transparent',
-                  padding: '4rem 0',
-                  overflow: 'hidden',
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(2rem, 5vw, 4rem)',
-                  fontWeight: '900',
-                  whiteSpace: 'nowrap',
-                  textTransform: 'uppercase',
-                  WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-                  maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)'
-              }}>
-                 <motion.div
-                    animate={{ x: ['0%', '-50%'] }}
-                    transition={{ ease: 'linear', duration: 25, repeat: Infinity }}
-                    style={{ 
-                        display: 'flex', 
-                        gap: '2rem',
-                        color: 'transparent',
-                        WebkitTextStroke: '1px rgba(255,255,255,0.4)',
-                    }}
-                 >
-                     <span>AI ENGINEERING STUDENT</span>
-                     <span style={{ color: 'var(--accent-cyber)', WebkitTextStroke: '0' }}>//</span>
-                     <span>SHIPPING AT PRODUCTION</span>
-                     <span style={{ color: 'var(--accent-cyber)', WebkitTextStroke: '0' }}>//</span>
-                     <span>KARYAUP · TRAVEBIE · FORMX</span>
-                     <span style={{ color: 'var(--accent-cyber)', WebkitTextStroke: '0' }}>//</span>
-                     <span>AI ENGINEERING STUDENT</span>
-                     <span style={{ color: 'var(--accent-cyber)', WebkitTextStroke: '0' }}>//</span>
-                     <span>SHIPPING AT PRODUCTION</span>
-                     <span style={{ color: 'var(--accent-cyber)', WebkitTextStroke: '0' }}>//</span>
-                     <span>KARYAUP · TRAVEBIE · FORMX</span>
-                     <span style={{ color: 'var(--accent-cyber)', WebkitTextStroke: '0' }}>//</span>
-                 </motion.div>
-              </div>
+              <StackMarquee />
+
 
               {/* Hyper-Cinematic Footer */}
               <footer style={{ 
@@ -238,10 +189,6 @@ function App() {
                   overflow: 'hidden'
               }}>
                   <div style={{ textAlign: 'center', marginBottom: '6rem', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      
-                      <p style={{ fontFamily: 'var(--font-code)', color: '#666', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8vw' }}>
-                          [ END OF TRANSMISSION ]
-                      </p>
                       
                       {/* Massive Typography Name with Glow/Split effect AND Interactive Hover Reveal */}
                       <motion.div 

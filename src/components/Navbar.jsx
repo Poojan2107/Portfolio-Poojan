@@ -19,11 +19,10 @@ const Navbar = ({ onOpenResume }) => {
 
   const navLinks = [
     { name: 'INDEX', href: '#home' },
-    { name: 'ARSENAL', href: '#skills' },
-    { name: 'ORIGIN', href: '#education' },
-    { name: 'MISSIONS', href: '#missions' },
-    { name: 'ARCHIVE', href: '#projects' },
-    { name: 'PLAYBOOK', href: '#playbook' },
+    { name: 'ABOUT', href: '#about' },
+    { name: 'EXPERIENCE', href: '#experience' },
+    { name: 'WORK', href: '#work' },
+    { name: 'STACK', href: '#skills' },
     { name: 'RESUME', href: '#resume', isAction: true },
     { name: 'CONTACT', href: '#contact' },
   ];
