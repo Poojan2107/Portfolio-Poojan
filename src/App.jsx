@@ -14,6 +14,7 @@ import ReactiveBackground from './components/ReactiveBackground';
 import HeroicIntro from './components/HeroicIntro';
 import ResumeModal from './components/ResumeModal';
 import { PERSONAL_DETAILS } from './constants';
+import { Analytics } from '@vercel/analytics/react';
 
 const SectionBrackets = () => {
     return (
@@ -69,6 +70,7 @@ function App() {
 
   return (
     <div className="App">
+      <Analytics />
        <AnimatePresence mode='wait'>
         {showIntro ? (
           <HeroicIntro key="intro" onComplete={endIntro} />
