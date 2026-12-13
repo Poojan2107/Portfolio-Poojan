@@ -589,63 +589,6 @@ body {
 .case__links a:hover { border-color: #fff; }
 .case__private { color: #555; }
 
-.cases--featured { margin-bottom: 1.25rem; }
-.case--featured { grid-row: span 6; padding: 0; overflow: hidden; }
-.case--featured > :not(.case__shot) { margin-left: 1.75rem; margin-right: 1.75rem; }
-.case--featured .case__top { margin-top: 1.5rem; }
-.case--featured .case__foot { margin-bottom: 1.75rem; }
-.case__shot {
-  display: block;
-  aspect-ratio: 1200 / 625;
-  min-height: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.case__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.case--featured:hover .case__shot img { transform: scale(1.03); }
-.case__scope {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 1.1rem 1.25rem;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 28px,
-    linear-gradient(160deg, #161618, #0c0c0d);
-}
-.case__scope-label {
-  font-family: var(--font-code);
-  font-size: 0.7rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-.case__scope ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-.case__scope li {
-  font-size: 0.76rem;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #d0d0d0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  padding: 0.45rem 0.6rem;
-  background: rgba(255, 255, 255, 0.02);
-}
 .github-more {
   display: inline-flex;
   align-items: center;
@@ -950,43 +893,10 @@ body {
 .entwickler-toast__title { color: #fff; font-weight: 700; }
 .entwickler-toast__body { color: #aaa; font-size: 0.9rem; line-height: 1.5; }
 
-/* Work grid below desktop: one column. Featured cards sit image-left, text-right
-   on tablets and stack on phones, so no row is ever left half empty. */
+/* Work grid below desktop: two equal columns, then one. Six cards always fill whole rows. */
 @media (max-width: 1099px) {
-  .cases { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
-  .case { grid-row: auto; display: flex; flex-direction: column; }
-  .case__body { flex: 1; }
-  .case__foot { align-self: stretch; }
-  .case--featured {
-    grid-row: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
-    column-gap: 0;
-  }
-  .case--featured .case__shot {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    aspect-ratio: auto;
-    min-height: 100%;
-    border-bottom: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .case--featured > :not(.case__shot) { grid-column: 2; }
-  .case__scope { justify-content: center; align-self: stretch; }
+  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 860px) {
-  .cases--featured { grid-auto-rows: auto; }
-  .case--featured { display: flex; flex-direction: column; }
-  .case--featured .case__shot {
-    aspect-ratio: 1200 / 625;
-    min-height: 0;
-    flex-shrink: 0;
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-}
-@media (max-width: 600px) {
-  .case--featured .case__scope { aspect-ratio: auto; }
-  .case__scope ul { grid-template-columns: 1fr; }
+@media (max-width: 700px) {
+  .cases { grid-template-columns: minmax(0, 1fr); }
 }

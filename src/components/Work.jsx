@@ -7,27 +7,12 @@ const hostOf = (url) => new URL(url).hostname.replace(/^www\./, '');
 
 const CaseStudy = ({ work, index }) => (
   <motion.article
-    className={`case${work.featured ? ' case--featured' : ''}`}
+    className="case"
     initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: '-60px' }}
-    transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
+    transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
   >
-    {work.image && (
-      <a className="case__shot" href={work.live} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
-        <img src={work.image} alt={`${work.title} homepage`} loading="lazy" width="1200" height="625" />
-      </a>
-    )}
-    {!work.image && work.scope && (
-      <div className="case__shot case__scope" aria-label={`What I built for ${work.title}`}>
-        <span className="case__scope-label">What I built</span>
-        <ul>
-          {work.scope.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    )}
     <div className="case__top">
       <span className="case__context">{work.context}</span>
       <span className="case__status">{work.status}</span>
@@ -64,14 +49,8 @@ const Work = () => (
         note="Most of my professional work is for clients and my employer, so its source code stays private. Detailed walkthroughs are available on request."
       />
 
-      <div className="cases cases--featured">
-        {CASE_STUDIES.filter((w) => w.featured).map((work, i) => (
-          <CaseStudy key={work.title} work={work} index={i} />
-        ))}
-      </div>
-
       <div className="cases">
-        {CASE_STUDIES.filter((w) => !w.featured).map((work, i) => (
+        {CASE_STUDIES.map((work, i) => (
           <CaseStudy key={work.title} work={work} index={i} />
         ))}
       </div>

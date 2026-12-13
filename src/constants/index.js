@@ -211,8 +211,8 @@ export const EDUCATION = [
 // ---------------------------------------------------------------- Work
 
 // context: who the work was for. status: honest delivery state.
-// featured: shown large with a screenshot of the public homepage. Only link deployments that are up.
-// Listed-company clients (e.g. AIA Engineering): text only, no screenshots, logos or links; use `scope` instead.
+// Text only: no screenshots. Only link deployments that are up.
+// Listed-company clients (e.g. AIA Engineering): no logos of theirs and no links.
 export const CASE_STUDIES = [
   {
     title: 'KaryaUp',
@@ -222,8 +222,6 @@ export const CASE_STUDIES = [
     body: 'I\'m the main engineer on the product website. It runs on AWS in multiple languages, with a blog platform and admin editor, first-party analytics, region-aware pricing, and an AI assistant that streams its answers.',
     logos: ['react', 'nodejs', 'mongodb', 'aws', 'openai'],
     live: 'https://www.karyaup.com/',
-    image: '/work/karyaup.webp',
-    featured: true,
   },
   {
     title: 'AIA Engineering',
@@ -231,9 +229,7 @@ export const CASE_STUDIES = [
     context: 'Client work · 13UTOPiA',
     status: 'Client project',
     body: 'Built from scratch at 13UTOPiA, from Figma designs to production-ready Next.js pages. I owned the site architecture and navigation, the Home, Quarry and Mining sections, the AI assistant interface, and a page structure designed for search and AI answer engines.',
-    scope: ['Figma → Next.js', 'Mega-menu navigation', 'Home, Quarry, Mining', 'AI assistant UI', 'SEO · AEO · GEO', 'Responsive layouts'],
     logos: ['nextjs', 'typescript', 'react', 'tailwind', 'figma'],
-    featured: true,
   },
   {
     title: 'Travebie',
@@ -243,8 +239,6 @@ export const CASE_STUDIES = [
     body: 'Replaced spreadsheet itineraries for a tourism business. Gemini-driven intent detection with chat cards, day-wise itineraries with INR budgets, Playwright end-to-end tests, PWA support and an Expo admin companion.',
     logos: ['nextjs', 'typescript', 'gemini', 'prisma', 'neon', 'expo'],
     live: 'https://www.travebie.com/',
-    image: '/work/travebie.webp',
-    featured: true,
   },
   {
     title: 'OpenBridge',
