@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poojan P. Shrivastav - Resume</title>
+<!--
+  Source for public/Poojan-Shrivastav-Resume.pdf.
+  ATS rules followed: one column, real selectable text, standard section names,
+  no tables, icons, images or text boxes, dates on the same line as each role.
+  Rebuild:  npm run resume
+-->
+<style>
+  @page { size: A4; margin: 10mm 13mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.32;
+    color: #111;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: 0.3px; text-align: center; }
+  .title { text-align: center; margin: 2px 0 3px; font-size: 10.2pt; }
+  .contact { text-align: center; font-size: 9.2pt; }
+  h2 {
+    font-size: 10.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 9px 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #111;
+  }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row .right { white-space: nowrap; }
+  .entry { margin-bottom: 5px; }
+  .org { font-weight: bold; }
+  .role { font-style: italic; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 0 0 1.5px; }
+  p { margin: 0; }
+  .skills p { margin-bottom: 1.5px; }
+  b { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Poojan P. Shrivastav</h1>
+<p class="title">Full-Stack Developer | AI Applications</p>
+<p class="contact">
+  Ahmedabad | +91 90233 62134 | <a href="mailto:poojanshrivastav21@gmail.com">poojanshrivastav21@gmail.com</a> |
+  <a href="https://poojan.runs-on.dev">poojan.runs-on.dev</a> |
+  <a href="https://github.com/Poojan2107">github.com/Poojan2107</a> |
+  <a href="https://www.linkedin.com/in/poojanshrivastav21/">linkedin.com/in/poojanshrivastav21</a>
+</p>
+
+<h2>Summary</h2>
+<p>Full-stack developer and B.Tech Artificial Intelligence student who builds and ships web products and LLM-powered features end to end, from Figma and database design to deployment. Works across React and Next.js frontends, Node.js APIs, PostgreSQL and MongoDB, and AWS and Vercel hosting.</p>
+
+<h2>Experience</h2>
+
+<div class="entry">
+  <div class="row"><span><span class="org">13 UTOPiA</span> (digital agency and maker of KaryaUP)</span><span class="right">Jul 2026 - Present</span></div>
+  <div class="row"><span class="role">Full-Stack Developer (joined as Developer Intern)</span><span class="right">Ahmedabad, India</span></div>
+  <ul>
+    <li><b>KaryaUP (company SaaS product):</b> main engineering contributor to the product website after joining; built a first-party analytics dashboard with IP geolocation and bot filtering.</li>
+    <li>Moved media storage to AWS S3 behind CloudFront, cutting the page payload from 36 MB to under 7 MB.</li>
+    <li>Migrated hosting to Vercel and productionised the KAI agent's streaming chat, tuning Nginx proxy buffering so LLM tokens stream in real time.</li>
+    <li>Added geo-based pricing (INR for India, USD elsewhere) plus the blog and SEO for a single-page React app.</li>
+    <li><b>Client websites built from scratch:</b> AIA Engineering corporate site rebuild (Next.js App Router, Figma to code, AI assistant interface); FormX Consultants (multi-page Next.js site); Navkar Tubes &amp; Tools (React, Express and Zod inquiry APIs, pipe-weight calculator).</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">Oneverce</span> (web and AI studio)</span><span class="right">Apr 2025 - Present</span></div>
+  <div class="row"><span class="role">Co-Founder &amp; Full-Stack Developer (freelance)</span><span class="right">Ahmedabad, India</span></div>
+  <ul>
+    <li><b>Travebie</b> (<a href="https://travebie.com">travebie.com</a>): built an AI travel planner for a tourism client end to end in Next.js and TypeScript, with Gemini-based intent detection, PostgreSQL via Prisma, NextAuth sign-in, Upstash rate limiting and Sentry monitoring.</li>
+    <li>Covered key flows with Playwright end-to-end tests, added PWA offline support and an Expo companion app for admins.</li>
+    <li>Built the studio site with a Gemini-backed website audit tool running as a Vercel serverless function, gated by Vitest, Playwright and axe accessibility checks in GitHub Actions; also built the parArc Design Studio site.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <div class="row"><span><span class="org">OpenBridge</span> | React, TypeScript, Express, Prisma, PostgreSQL, Redis, Gemini API</span><span class="right"><a href="https://openbridgeproject.vercel.app">openbridgeproject.vercel.app</a></span></div>
+  <ul>
+    <li>Runner-up at Build with AI (Ahmedabad Developer Club and Google Developer Groups). Matches newcomers to open-source repositories from a skill profile, explains GitHub issues and reviews code with Gemini, and generates a contribution roadmap.</li>
+    <li>GitHub OAuth and webhooks with live updates over server-sent events, Redis caching, rate limiting, encrypted tokens, Vitest API tests, Docker and CI.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">NeuralCredit</span> | Python, scikit-learn, Express, React, SQLite</span><span class="right"><a href="https://github.com/Poojan2107/NeuralCredit">github.com/Poojan2107/NeuralCredit</a></span></div>
+  <ul>
+    <li>Explainable loan-approval system: a Random Forest model served from a long-running Python worker behind an Express API, returning each decision with its feature importances.</li>
+    <li>Admin tools to retrain, version and deploy models, review past decisions, and export PDF sanction letters. Presented at TechXtreme 2025.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> TypeScript, JavaScript, Python, SQL, C++</p>
+  <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Redux Toolkit, Framer Motion, Vite, React Native (Expo)</p>
+  <p><b>Backend and data:</b> Node.js, Express, REST APIs, Prisma, PostgreSQL, MongoDB, Redis, SQLite, Zod</p>
+  <p><b>AI:</b> LLM integration (Gemini API, Claude API), prompt design, streaming responses, scikit-learn, pandas</p>
+  <p><b>Cloud and tooling:</b> AWS (S3, CloudFront), Vercel, Render, Docker, GitHub Actions, Nginx, Playwright, Vitest, Jest, Git</p>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span><span class="org">Gandhinagar Institute of Technology</span>, Gandhinagar University</span><span class="right">2024 - 2028</span></div>
+  <div class="row"><span class="role">B.Tech in Artificial Intelligence</span><span class="right">Gandhinagar, India</span></div>
+  <p>Also completed the MERN stack program at Red &amp; White Multimedia Education.</p>
+</div>
+
+
+<h2>Achievements</h2>
+<ul>
+  <li>Runner-up, Build with AI hackathon, Ahmedabad Developer Club and Google Developer Groups (OpenBridge), 2026.</li>
+  <li>Core team member, GIT Tech Community; helped organise the college annual hackathon.</li>
+</ul>
+
+</body>
+</html>

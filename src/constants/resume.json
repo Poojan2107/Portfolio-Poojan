@@ -35,7 +35,7 @@
     {
       "company": "Oneverce",
       "position": "Co-Founder & Full-Stack Developer",
-      "period": "2025 – Present",
+      "period": "Apr 2025 – Present",
       "location": "Ahmedabad",
       "bullets": [
         "Co-founded a web and AI studio with college peers, delivering client builds alongside studies.",
@@ -68,8 +68,8 @@
     {
       "name": "OpenBridge",
       "period": "2026",
-      "link": "https://github.com/Poojan2107/OpenBridge",
-      "tech": "Next.js, TypeScript, Gemini, MongoDB",
+      "link": "https://openbridgeproject.vercel.app",
+      "tech": "React, TypeScript, Express, Prisma, PostgreSQL, Gemini",
       "description": "Runner-up at Build with AI (ADC × GDG). AI onboarding platform that matches newcomers to open-source repositories and explains complex issues."
     }
   ],

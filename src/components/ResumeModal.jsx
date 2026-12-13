@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaPrint, FaCopy, FaTimes, FaCheck } from 'react-icons/fa';
+import { FaDownload, FaCopy, FaTimes, FaCheck } from 'react-icons/fa';
 import resumeData from '../constants/resume.json';
 
 const ResumeModal = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
-
-  const handlePrint = () => {
-    window.print();
-  };
 
   const handleCopyText = () => {
     const contactLine = [resumeData.basics.email, resumeData.basics.phone, resumeData.basics.location].filter(Boolean).join(' | ');
@@ -93,9 +89,11 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
             marginBottom: '1.5rem'
           }}
         >
-          <button
-            onClick={handlePrint}
+          <a
+            href="/Poojan-Shrivastav-Resume.pdf"
+            download
             style={{
+              textDecoration: 'none',
               padding: '0.5rem 1.2rem',
               background: '#ffffff',
               color: '#000000',
@@ -110,8 +108,8 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
               gap: '0.5rem'
             }}
           >
-            <FaPrint /> PRINT / SAVE AS PDF (1-PAGE)
-          </button>
+            <FaDownload /> DOWNLOAD PDF
+          </a>
 
           <button
             onClick={handleCopyText}
