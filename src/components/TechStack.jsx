@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { forwardRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { STACK, STACK_FILTERS, CAPABILITIES, logo } from '../constants';
 import SectionHead, { LogoRow } from './SectionHead';
 
-const AppIcon = ({ tool }) => (
+// forwardRef: AnimatePresence's popLayout mode measures each tile through a ref.
+const AppIcon = forwardRef(({ tool }, ref) => (
   <motion.div
+    ref={ref}
     layout
     className={`tech-app${tool.core ? ' tech-app--core' : ''}`}
     initial={{ opacity: 0, scale: 0.85 }}
@@ -17,7 +19,8 @@ const AppIcon = ({ tool }) => (
     </div>
     <span className="tech-app__label">{tool.name}</span>
   </motion.div>
-);
+));
+AppIcon.displayName = 'AppIcon';
 
 const TechStack = () => {
   const [filter, setFilter] = useState('All');
