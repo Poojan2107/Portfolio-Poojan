@@ -29,7 +29,7 @@ export const ABOUT = {
   now: {
     label: 'Now',
     title: 'Full-Stack Developer',
-    detail: '13 UTOPiA · building KaryaUP and client platforms',
+    detail: 'KaryaUP and 13 UTOPiA',
   },
   degree: {
     label: 'Studying',
@@ -61,7 +61,7 @@ export const ABOUT = {
       { title: 'Plain over clever', text: 'Code and words the next person can follow.' },
     ],
   },
-  location: { label: 'Based in', title: 'Ahmedabad, India', timeZone: 'Asia/Kolkata' },
+  location: { label: 'Based in', title: 'Ahmedabad', detail: 'Gujarat, India · IST (UTC+5:30)' },
 };
 
 // ---------------------------------------------------------------- Tech stack
@@ -142,7 +142,7 @@ export const CAPABILITIES = [
   },
   {
     title: 'Cloud, DevOps & Performance',
-    body: 'Shipping and running software: Vercel and Render deploys, S3 and CloudFront media, Docker, CI/CD pipelines and page-weight tuning.',
+    body: 'Shipping and running software: AWS (S3, CloudFront, EC2), Vercel and Render deploys, Docker, CI/CD pipelines and page-weight tuning.',
     logos: ['aws', 'vercel', 'docker', 'githubactions', 'kubernetes'],
   },
   {
@@ -156,18 +156,34 @@ export const CAPABILITIES = [
 
 export const EXPERIENCE = [
   {
+    org: 'KaryaUP',
+    url: 'https://www.karyaup.com/',
+    role: 'Full-Stack Developer',
+    period: 'Jul 2026 — Present',
+    kind: 'Employment',
+    summary: 'All-in-one business management SaaS: projects, tasks, CRM, leads, email campaigns and automation in one workspace, with an AI agent, KAI.',
+    points: [
+      'Main engineer on the product website: a React front end and a Node.js API with MongoDB, available in multiple languages and running on AWS.',
+      'Built the content platform behind the blog: an admin editor and publishing workflow, media on AWS S3 with CloudFront, and SEO metadata and sitemaps generated on the server.',
+      'Built first-party analytics with geolocation and bot filtering next to Google Analytics 4 reporting, plus region-aware pricing for Indian and international visitors.',
+      'Shipped the KAI agent showcase and the site\'s AI assistant, with responses streamed from the LLM as they are generated.',
+    ],
+    logos: ['react', 'nodejs', 'express', 'mongodb', 'aws', 'openai'],
+  },
+  {
     org: '13 UTOPiA',
     url: 'https://13utopia.com/',
     role: 'Full-Stack Developer',
     roleNote: 'Joined as Developer Intern',
     period: 'Jul 2026 — Present',
     kind: 'Employment',
-    summary: 'Product and client engineering at a digital agency, including its SaaS product KaryaUP.',
+    summary: 'Digital marketing, SEO and web development agency in Ahmedabad.',
     points: [
-      'KaryaUP: main contributor to the product website after joining. Built a first-party analytics dashboard, moved media storage to AWS S3 + CloudFront, migrated hosting to Vercel, and productionised the KAI agent\'s streaming chat, blog, pricing and SEO.',
-      'Built client websites from scratch, including FormX Consultants (multi-page Next.js site), Navkar Tubes & Tools (React + Express inquiry APIs) and the AIA Engineering rebuild (Next.js, Figma-to-code, AI assistant).',
+      'Build client websites from scratch, taking Figma designs to production in Next.js and React.',
+      'Delivered sites across manufacturing, consulting and professional services, including a corporate website rebuild for a publicly listed industrial manufacturer.',
+      'Structure every site for search and AI answer engines (SEO, AEO, GEO) and build validated inquiry and lead-capture APIs.',
     ],
-    logos: ['react', 'nextjs', 'typescript', 'nodejs', 'mongodb', 'aws', 'vercel'],
+    logos: ['nextjs', 'react', 'typescript', 'tailwind', 'nodejs', 'figma'],
   },
   {
     org: 'Oneverce',
@@ -175,12 +191,12 @@ export const EXPERIENCE = [
     role: 'Co-Founder & Full-Stack Developer',
     period: 'Apr 2025 — Present',
     kind: 'Co-founded',
-    summary: 'Web and AI studio co-founded with college peers. I still take on freelance client builds through it, alongside my role at 13 UTOPiA.',
+    summary: 'Web and AI studio co-founded with college peers, taking on freelance client builds.',
     points: [
-      'Travebie: AI travel planner for a tourism business. Next.js, Gemini-based intent detection, PostgreSQL via Prisma on Neon / Supabase, Playwright tests and an Expo companion app.',
-      'Built the parArc Design Studio and OneVerce Solutions websites.',
+      'Built an AI travel planning platform for a tourism client end to end: Next.js, Gemini-based intent detection, PostgreSQL with Prisma, Playwright end-to-end tests and an Expo companion app.',
+      'Designed and built marketing websites for the studio and its clients, including a Gemini-powered website audit tool.',
     ],
-    logos: ['nextjs', 'gemini', 'prisma', 'neon', 'supabase', 'expo'],
+    logos: ['nextjs', 'gemini', 'prisma', 'postgresql', 'playwright', 'expo'],
   },
 ];
 
@@ -200,12 +216,12 @@ export const EDUCATION = [
 export const CASE_STUDIES = [
   {
     title: 'KaryaUP',
-    tagline: 'AI-powered project management and team collaboration SaaS',
-    context: 'Company product · 13 UTOPiA',
+    tagline: 'All-in-one business management platform with an AI agent',
+    context: 'Full-Stack Developer · KaryaUP',
     status: 'Live',
-    body: 'Joined a live MVP and became the main contributor to its product website. Added first-party analytics, an S3 + CloudFront media pipeline and the Vercel migration, and made the KAI agent\'s chat stream responses instead of buffering them.',
-    logos: ['react', 'nodejs', 'mongodb', 'aws', 'vercel', 'openai'],
-    live: 'https://karyaup.com/',
+    body: 'I\'m the main engineer on the product website. It runs on AWS in multiple languages, with a blog platform and admin editor, first-party analytics, region-aware pricing, and an AI assistant that streams its answers.',
+    logos: ['react', 'nodejs', 'mongodb', 'aws', 'openai'],
+    live: 'https://www.karyaup.com/',
     image: '/work/karyaup.webp',
     featured: true,
   },

@@ -10,26 +10,94 @@
       "linkedin": "https://www.linkedin.com/in/poojanshrivastav21/",
       "github": "https://github.com/Poojan2107"
     },
-    "summary": "Full-stack developer and B.Tech Artificial Intelligence student building AI-powered products and client platforms. Full-Stack Developer at 13 UTOPiA, working on its SaaS product KaryaUP and on client websites; co-founder of the Oneverce web and AI studio. Experienced across React and Next.js frontends, Node and Flask APIs, SQL and NoSQL databases, LLM integration and cloud deployment."
+    "summary": "Full-stack developer and B.Tech Artificial Intelligence student building AI-powered products and web platforms. Full-Stack Developer at KaryaUP, a business management SaaS, and at 13 UTOPiA, a digital marketing and web development agency; co-founder of the Oneverce web and AI studio. Experienced across React and Next.js frontends, Node.js APIs, SQL and NoSQL databases, LLM integration and AWS."
   },
   "skills": {
-    "languages": ["TypeScript", "JavaScript", "Python", "SQL", "C++", "C"],
-    "frontend": ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "Redux", "Framer Motion", "GSAP", "Vite", "React Native", "Expo"],
-    "backend": ["Node.js", "Express", "Flask", "REST APIs", "WebSockets", "Zod", "Nginx"],
-    "databases_cloud": ["PostgreSQL", "MongoDB", "Prisma", "Supabase", "Neon", "Firebase", "AWS (S3, CloudFront)", "Vercel", "Render", "Docker", "Kubernetes", "GitHub Actions CI/CD"],
-    "ai_ml": ["OpenAI API", "Gemini API", "Claude API", "LLM integration", "AI agents", "Prompt engineering", "RAG", "scikit-learn"],
-    "tools_qa": ["Playwright", "Jest", "Postman", "Git", "GitHub", "Figma", "Technical SEO / AEO / GEO"]
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "SQL",
+      "C++",
+      "C"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Redux",
+      "Framer Motion",
+      "GSAP",
+      "Vite",
+      "React Native",
+      "Expo"
+    ],
+    "backend": [
+      "Node.js",
+      "Express",
+      "Flask",
+      "REST APIs",
+      "WebSockets",
+      "Zod",
+      "Nginx"
+    ],
+    "databases_cloud": [
+      "PostgreSQL",
+      "MongoDB",
+      "Prisma",
+      "Supabase",
+      "Neon",
+      "Firebase",
+      "AWS (S3, CloudFront)",
+      "Vercel",
+      "Render",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions CI/CD"
+    ],
+    "ai_ml": [
+      "OpenAI API",
+      "Gemini API",
+      "Claude API",
+      "LLM integration",
+      "AI agents",
+      "Prompt engineering",
+      "RAG",
+      "scikit-learn"
+    ],
+    "tools_qa": [
+      "Playwright",
+      "Jest",
+      "Postman",
+      "Git",
+      "GitHub",
+      "Figma",
+      "Technical SEO / AEO / GEO"
+    ]
   },
   "experience": [
+    {
+      "company": "KaryaUP",
+      "position": "Full-Stack Developer",
+      "period": "Jul 2026 – Present",
+      "location": "Ahmedabad",
+      "bullets": [
+        "Main engineer on the product website for an all-in-one business management SaaS: React front end and Node.js API with MongoDB, available in multiple languages and running on AWS.",
+        "Built the blog platform with an admin editor and publishing workflow, media on AWS S3 with CloudFront, and server-generated SEO metadata and sitemaps.",
+        "Built first-party analytics with geolocation and bot filtering alongside Google Analytics 4 reporting, plus region-aware pricing.",
+        "Shipped the KAI agent showcase and the site's AI assistant with streamed LLM responses."
+      ]
+    },
     {
       "company": "13 UTOPiA",
       "position": "Full-Stack Developer (joined as Developer Intern)",
       "period": "Jul 2026 – Present",
       "location": "Ahmedabad",
       "bullets": [
-        "KaryaUP (company SaaS): main contributor to the product website after joining. Built a first-party analytics dashboard, moved media storage to AWS S3 + CloudFront, migrated hosting to Vercel, and productionised the KAI agent's streaming chat, blog, pricing and SEO.",
-        "Built client websites from scratch, including FormX Consultants, Navkar Tubes & Tools and the AIA Engineering rebuild; worked on a range of other client websites.",
-        "Translate client requirements into technical implementations, debug production issues and own deployments."
+        "Build client websites from scratch for a digital marketing and web development agency, taking Figma designs to production in Next.js and React.",
+        "Delivered sites across manufacturing, consulting and professional services, including a corporate website rebuild for a publicly listed industrial manufacturer.",
+        "Structure sites for search and AI answer engines (SEO, AEO, GEO) and build validated inquiry and lead-capture APIs."
       ]
     },
     {
@@ -38,8 +106,8 @@
       "period": "Apr 2025 – Present",
       "location": "Ahmedabad",
       "bullets": [
-        "Co-founded a web and AI studio with college peers, delivering client builds alongside studies.",
-        "Travebie: AI travel planner with Gemini-based intent detection, PostgreSQL via Prisma, Playwright end-to-end tests, PWA support and an Expo companion app."
+        "Co-founded a web and AI studio with college peers, taking on freelance client builds.",
+        "Built an AI travel planning platform for a tourism client end to end: Next.js, Gemini-based intent detection, PostgreSQL with Prisma, Playwright tests and an Expo companion app."
       ]
     }
   ],
@@ -47,9 +115,9 @@
     {
       "name": "KaryaUP",
       "period": "Jul 2026 – Present",
-      "link": "https://karyaup.com",
-      "tech": "React, Node.js, MongoDB, AWS S3, CloudFront, Vercel",
-      "description": "AI-powered project management SaaS. Analytics dashboard, S3 + CloudFront media pipeline, Vercel migration and streaming AI chat."
+      "link": "https://www.karyaup.com",
+      "tech": "React, Node.js, Express, MongoDB, AWS (S3, CloudFront)",
+      "description": "All-in-one business management SaaS with an AI agent. Product website with a blog platform, first-party analytics, region-aware pricing and a streaming AI assistant."
     },
     {
       "name": "AIA Engineering",
