@@ -193,7 +193,7 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
                 GitHub: github.com/Poojan2107
               </a>
               <a href={resumeData.basics.website} target="_blank" rel="noreferrer" style={{ color: '#111', textDecoration: 'none' }}>
-                Portfolio: portfolio-poojan.vercel.app
+                Portfolio: poojan.runs-on.dev
               </a>
             </div>
           </div>
