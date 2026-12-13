@@ -1,7 +1,7 @@
 {
   "basics": {
-    "name": "Poojan Shrivastav",
-    "label": "Full Stack Developer • AI Engineering Student",
+    "name": "Poojan P. Shrivastav",
+    "label": "Full-Stack Product Engineer · AI Applications",
     "email": "poojanshrivastav21@gmail.com",
     "phone": "+91 9023362134",
     "location": "Ahmedabad, Gujarat",
@@ -10,83 +10,76 @@
       "linkedin": "https://www.linkedin.com/in/poojanshrivastav21/",
       "github": "https://github.com/Poojan2107"
     },
-    "summary": "Third-year B.Tech AI student (GIT, 2024–2028). Full Stack Developer: KaryaUp (SaaS) and 13 UTOPIA (agency). Primary post-join contributor on KaryaUp (~96%) — Analytics HQ, S3/CDN, Vercel, KAI. Built FormX, AIA, and Navkar from scratch. OpenBridge Runner-Up (Build With AI Ahmedabad). Co-Founder, Oneverce (freelance)."
+    "summary": "Full-stack developer and B.Tech Artificial Intelligence student building AI-powered products and client platforms. Full-Stack Developer at 13 UTOPiA, working on its SaaS product KaryaUP and on client websites; co-founder of the Oneverce web and AI studio. Experienced across React and Next.js frontends, Node and Flask APIs, SQL and NoSQL databases, LLM integration and cloud deployment."
   },
   "skills": {
-    "languages": ["JavaScript", "TypeScript", "Python", "C++", "SQL"],
-    "frontend": ["React", "Next.js", "Tailwind CSS", "Framer Motion", "Vite"],
-    "backend": ["Node.js", "Express.js", "REST APIs", "Nginx", "Serverless"],
-    "databases_cloud": ["MongoDB", "PostgreSQL", "Supabase", "Prisma", "AWS S3", "CloudFront"],
-    "ai_ml": ["Gemini / OpenAI APIs", "Intent detection", "Prompt architecture"],
-    "tools_qa": ["Git", "Playwright", "Postman", "PWA", "Vercel"]
+    "languages": ["TypeScript", "JavaScript", "Python", "SQL", "C++", "C"],
+    "frontend": ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "Redux", "Framer Motion", "GSAP", "Vite", "React Native", "Expo"],
+    "backend": ["Node.js", "Express", "Flask", "REST APIs", "WebSockets", "Zod", "Nginx"],
+    "databases_cloud": ["PostgreSQL", "MongoDB", "Prisma", "Supabase", "Neon", "Firebase", "AWS (S3, CloudFront)", "Vercel", "Render", "Docker", "Kubernetes", "GitHub Actions CI/CD"],
+    "ai_ml": ["OpenAI API", "Gemini API", "Claude API", "LLM integration", "AI agents", "Prompt engineering", "RAG", "scikit-learn"],
+    "tools_qa": ["Playwright", "Jest", "Postman", "Git", "GitHub", "Figma", "Technical SEO / AEO / GEO"]
   },
   "experience": [
     {
-      "company": "KaryaUp / 13 UTOPIA",
-      "position": "Full Stack Developer (Dual Track)",
-      "period": "2026 – Present",
+      "company": "13 UTOPiA",
+      "position": "Full-Stack Developer (joined as Developer Intern)",
+      "period": "Jul 2026 – Present",
       "location": "Ahmedabad",
       "bullets": [
-        "Dual-track full-stack development: KaryaUp SaaS web engineering + 13 UTOPIA digital agency client delivery.",
-        "KaryaUp (SaaS): joined Jul 2026 on an existing website MVP; became primary engineering contributor (~96% of post-join commits). Built Analytics HQ, S3/CloudFront media, Vercel SPA migration; productionized KAI, homepage, geo pricing, and SPA SEO.",
-        "13 UTOPIA (Agency): built FormX, AIA, and Navkar client platforms from scratch."
+        "KaryaUP (company SaaS): main contributor to the product website after joining. Built a first-party analytics dashboard, moved media storage to AWS S3 + CloudFront, migrated hosting to Vercel, and productionised the KAI agent's streaming chat, blog, pricing and SEO.",
+        "Built client websites from scratch, including FormX Consultants, Navkar Tubes & Tools and the AIA Engineering rebuild; worked on a range of other client websites.",
+        "Translate client requirements into technical implementations, debug production issues and own deployments."
       ]
     },
     {
       "company": "Oneverce",
-      "position": "Co-Founder & Full Stack Developer",
-      "period": "2026 – Present",
+      "position": "Co-Founder & Full-Stack Developer",
+      "period": "2025 – 2026",
       "location": "Ahmedabad",
       "bullets": [
-        "Freelance venture: shipped Travebie — AI travel platform with 19-intent engine and 18 chat card components.",
-        "Playwright E2E, PWA offline caching, React Native admin companion."
+        "Co-founded a web and AI studio with college peers, delivering client builds alongside studies.",
+        "Travebie: AI travel planner with Gemini-based intent detection, PostgreSQL via Prisma, Playwright end-to-end tests, PWA support and an Expo companion app."
       ]
     }
   ],
   "projects": [
     {
-      "name": "KaryaUp AI CRM & Marketing Platform",
+      "name": "KaryaUP",
       "period": "Jul 2026 – Present",
       "link": "https://karyaup.com",
-      "tech": "React, Node, MongoDB, S3, CloudFront, Vercel",
-      "description": "Joined existing MVP Jul 2026; primary post-join contributor (~96%). Analytics HQ, S3/CDN, Vercel migration, KAI streaming, geo pricing, SPA SEO."
-    },
-    {
-      "name": "FormX Consultants",
-      "period": "2026",
-      "link": "https://formxconsultants.com",
-      "tech": "Next.js, React, TypeScript, Tailwind",
-      "description": "13 UTOPIA client — built from scratch. 40+ page enterprise site with custom brand system and mega-menu portals."
+      "tech": "React, Node.js, MongoDB, AWS S3, CloudFront, Vercel",
+      "description": "AI-powered project management SaaS. Analytics dashboard, S3 + CloudFront media pipeline, Vercel migration and streaming AI chat."
     },
     {
       "name": "AIA Engineering",
       "period": "2026",
-      "link": "https://aia-engineering.vercel.app",
-      "tech": "Next.js, React, Motion, Video",
-      "description": "13 UTOPIA client — built from scratch. Figma-faithful Present homepage with hero films and Reveal motion."
+      "link": "",
+      "tech": "Next.js, TypeScript, React, Tailwind CSS",
+      "description": "Corporate website rebuild from Figma: navigation and mega-menu architecture, Mining pages, AI assistant interface and SEO / AEO / GEO-ready structure."
     },
     {
-      "name": "Navkar Tubes & Tools",
+      "name": "Travebie",
       "period": "2026",
-      "link": "https://navkar-tubes-and-pipes.vercel.app",
-      "tech": "React, Express, Vite, Zod, Vercel",
-      "description": "13 UTOPIA client — built from scratch. Pipe calculator, serverless inquiries, SEO/sitemap launch hardening."
+      "link": "https://www.travebie.com",
+      "tech": "Next.js, TypeScript, Gemini, Prisma, Neon, Expo",
+      "description": "AI travel companion and itinerary planner for India, built for a tourism business through Oneverce."
     },
     {
       "name": "OpenBridge",
       "period": "2026",
-      "link": "https://openbridge-in.vercel.app",
-      "tech": "Next.js, TypeScript, Gemini, GitHub GraphQL",
-      "description": "Runner-Up, Build With AI Ahmedabad. Repo matching, issue translation, 4-week contribution roadmaps."
+      "link": "https://github.com/Poojan2107/OpenBridge",
+      "tech": "Next.js, TypeScript, Gemini, MongoDB",
+      "description": "Runner-up at Build with AI (ADC × GDG). AI onboarding platform that matches newcomers to open-source repositories and explains complex issues."
     }
   ],
   "education": {
-    "institution": "Gandhinagar Institute of Technology",
-    "degree": "Bachelor of Technology in Computer Science & Artificial Intelligence",
+    "institution": "Gandhinagar Institute of Technology, Gandhinagar University",
+    "degree": "B.Tech in Artificial Intelligence",
     "period": "2024 – 2028"
   },
   "achievements": [
-    "Runner-Up — Build With AI Ahmedabad (OpenBridge), Google for Developers ecosystem.",
-    "Full Stack Developer shipping company SaaS (KaryaUp) and greenfield agency clients (FormX, AIA, Navkar)."
+    "Runner-up, Build with AI hackathon — Ahmedabad Developer Club × Google Developer Groups (OpenBridge).",
+    "Core team, GIT Tech Community; helped organise the college annual hackathon."
   ]
 }
