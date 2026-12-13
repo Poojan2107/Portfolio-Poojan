@@ -216,9 +216,10 @@ export const CASE_STUDIES = [
     title: 'NeuralCredit',
     tagline: 'Explainable credit-risk assessment',
     context: 'Personal · TechXtreme 2025',
-    status: 'Project',
+    status: 'Live',
     body: 'Random Forest credit-risk model served from Python behind an Express API, with a React dashboard showing which inputs drove each assessment.',
     logos: ['python', 'scikitlearn', 'react', 'express'],
+    live: 'https://neuralcredit.onrender.com/',
     code: 'https://github.com/Poojan2107/NeuralCredit',
   },
   {
