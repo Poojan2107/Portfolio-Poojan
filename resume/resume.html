@@ -55,7 +55,7 @@
 </p>
 
 <h2>Summary</h2>
-<p>Full-stack developer and B.Tech Artificial Intelligence student who builds and ships web products and LLM-powered features end to end, from Figma and database design to deployment. Works across React and Next.js frontends, Node.js APIs, PostgreSQL and MongoDB, and AWS hosting.</p>
+<p>Full-stack developer and B.Tech AI student who ships web platforms and LLM features end to end, from Figma and data design to AWS deployment.</p>
 
 <h2>Experience</h2>
 
@@ -65,8 +65,7 @@
   <ul>
     <li>Main engineer on the product website for an all-in-one SaaS with an AI agent: React, Node.js and Express, MongoDB, multilingual, on AWS.</li>
     <li>Built the blog platform: admin editor and publishing workflow, media on AWS S3 behind CloudFront, and server-generated SEO metadata and sitemaps.</li>
-    <li>Built first-party analytics with IP geolocation and bot filtering, plus region-aware pricing (INR for India, USD elsewhere).</li>
-    <li>Shipped the KAI agent showcase and the site's AI assistant, tuning the Nginx proxy so LLM responses stream in real time.</li>
+    <li>Built first-party analytics with geolocation and bot filtering, region-aware pricing, and the site's AI assistant with responses streamed in real time.</li>
   </ul>
 </div>
 
@@ -74,35 +73,41 @@
   <div class="row"><span><span class="org">13UTOPiA</span> (digital marketing and web development agency)</span><span class="right">Jul 2026 - Present</span></div>
   <div class="row"><span class="role">Full-Stack Developer (joined as Developer Intern)</span><span class="right">Ahmedabad, India</span></div>
   <ul>
-    <li>Build client websites from scratch, taking Figma designs to production in Next.js, React and TypeScript.</li>
-    <li>Delivered sites across manufacturing, consulting and professional services, including a corporate rebuild for a publicly listed manufacturer, structured for SEO, AEO and GEO.</li>
-      </ul>
+    <li>Build client websites from Figma to production in Next.js, React and TypeScript across manufacturing, consulting and professional services, structured for SEO, AEO and GEO.</li>
+    <li>Main developer on a corporate platform for a publicly listed manufacturer: Next.js, embedded Payload CMS with role-based approval workflows, Three.js product viewers, Docker for AWS ECS.</li>
+    <li>Built its grounded RAG assistant on Amazon Bedrock: policy rules, cited retrieval, output checks before SSE streaming, a golden-set evaluation and AWS CDK.</li>
+  </ul>
 </div>
 
 <div class="entry">
   <div class="row"><span><span class="org">Oneverce</span> (web and AI studio)</span><span class="right">Apr 2025 - Present</span></div>
   <div class="row"><span class="role">Co-Founder &amp; Full-Stack Developer (freelance)</span><span class="right">Ahmedabad, India</span></div>
   <ul>
-    <li>Built an AI travel planning platform for a tourism client end to end in Next.js and TypeScript, with Gemini-based intent detection, PostgreSQL via Prisma, Playwright tests, an Expo companion app and Sentry monitoring.</li>
-    <li>Built the studio website with a Gemini-backed website audit tool as a serverless function, gated by Vitest, Playwright and axe accessibility checks in GitHub Actions.</li>
+    <li>Built an AI travel planning platform for a tourism client end to end: Next.js, Gemini intent detection, PostgreSQL via Prisma, Playwright tests and an Expo companion app.</li>
+    <li>Built the studio website with a Gemini-backed audit tool, gated by Vitest, Playwright and axe checks in GitHub Actions.</li>
   </ul>
 </div>
 
 <h2>Projects</h2>
 
 <div class="entry">
+  <div class="row"><span><span class="org">Retail commerce operations</span> (client) | Node.js, Express, Shopify, WhatsApp Cloud API, Docker</span><span class="right">2026</span></div>
+  <ul>
+    <li>Shopify webhooks (HMAC-verified) drive WhatsApp order updates and return requests; an idempotent ERP sync turns each order into a GST sales bill (CGST/SGST or IGST by state) and syncs product HSN and tax data.</li>
+  </ul>
+</div>
+
+<div class="entry">
   <div class="row"><span><span class="org">OpenBridge</span> | React, TypeScript, Express, Prisma, PostgreSQL, Redis, Gemini API</span><span class="right"><a href="https://openbridgeproject.vercel.app">openbridgeproject.vercel.app</a></span></div>
   <ul>
-    <li>Matches newcomers to open-source repositories from a skill profile, explains GitHub issues and reviews code with Gemini, and generates a contribution roadmap.</li>
-    <li>GitHub OAuth and webhooks with live updates over server-sent events, Redis caching, rate limiting, encrypted tokens, Vitest API tests, Docker and CI.</li>
+    <li>Matches newcomers to open-source repositories and explains issues with Gemini; GitHub OAuth and webhooks, live updates over SSE, Redis caching, rate limiting, Vitest, Docker and CI.</li>
   </ul>
 </div>
 
 <div class="entry">
   <div class="row"><span><span class="org">NeuralCredit</span> | Python, scikit-learn, Express, React, SQLite</span><span class="right"><a href="https://neuralcredit.onrender.com">neuralcredit.onrender.com</a></span></div>
   <ul>
-    <li>Explainable loan-approval system: a Random Forest model served from a long-running Python worker behind an Express API, returning each decision with its feature importances.</li>
-    <li>Admin tools to retrain, version and deploy models, review past decisions, and export PDF sanction letters. Presented at TechXtreme 2025.</li>
+    <li>Explainable loan-approval system: a Random Forest model served from a long-running Python worker behind an Express API, returning each decision with its feature importances; presented at TechXtreme 2025.</li>
   </ul>
 </div>
 
@@ -110,9 +115,9 @@
 <div class="skills">
   <p><b>Languages:</b> TypeScript, JavaScript, Python, SQL, C++</p>
   <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Redux Toolkit, Framer Motion, Vite, React Native (Expo)</p>
-  <p><b>Backend and data:</b> Node.js, Express, REST APIs, Prisma, PostgreSQL, MongoDB, Redis, SQLite, Zod</p>
-  <p><b>AI:</b> LLM integration (Gemini API, Claude API), prompt design, streaming responses, scikit-learn, pandas</p>
-  <p><b>Cloud and tooling:</b> AWS (S3, CloudFront, EC2), Vercel, Render, Docker, GitHub Actions, Nginx, Playwright, Vitest, Jest, Git</p>
+  <p><b>Backend and data:</b> Node.js, Express, REST APIs, Payload CMS, Prisma, PostgreSQL, MongoDB, Redis, SQLite, Zod</p>
+  <p><b>AI:</b> LLM integration (Claude, Gemini, OpenAI APIs), RAG, Amazon Bedrock, prompt design, streaming responses, evaluation sets, scikit-learn</p>
+  <p><b>Cloud and tooling:</b> AWS (S3, CloudFront, EC2, Lambda, CDK), Vercel, Render, Docker, GitHub Actions, Nginx, Playwright, Vitest, Jest, Git</p>
 </div>
 
 <h2>Education</h2>

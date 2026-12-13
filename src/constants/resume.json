@@ -37,6 +37,7 @@
       "Node.js",
       "Express",
       "Flask",
+      "Payload CMS",
       "REST APIs",
       "WebSockets",
       "Zod",
@@ -49,7 +50,7 @@
       "Supabase",
       "Neon",
       "Firebase",
-      "AWS (S3, CloudFront)",
+      "AWS (S3, CloudFront, EC2, Lambda, CDK, Bedrock)",
       "Vercel",
       "Render",
       "Docker",
@@ -95,9 +96,9 @@
       "period": "Jul 2026 – Present",
       "location": "Ahmedabad",
       "bullets": [
-        "Build client websites from scratch for a digital marketing and web development agency, taking Figma designs to production in Next.js and React.",
-        "Delivered sites across manufacturing, consulting and professional services, including a corporate website rebuild for a publicly listed industrial manufacturer.",
-        "Structure sites for search and AI answer engines (SEO, AEO, GEO) and build validated inquiry and lead-capture APIs."
+        "Build client websites from Figma to production in Next.js, React and TypeScript across manufacturing, consulting and professional services, structured for SEO, AEO and GEO.",
+        "Main developer on a corporate platform for a publicly listed manufacturer: Next.js, embedded Payload CMS with role-based approval workflows, Three.js product viewers, Docker for AWS ECS.",
+        "Built its grounded RAG assistant on Amazon Bedrock: policy rules, cited retrieval, output checks before SSE streaming, a golden-set evaluation and AWS CDK."
       ]
     },
     {
@@ -113,6 +114,13 @@
   ],
   "projects": [
     {
+      "name": "Retail commerce operations (client)",
+      "period": "2026",
+      "link": "",
+      "tech": "Node.js, Express, Shopify, WhatsApp Cloud API, Docker",
+      "description": "Shopify webhooks (HMAC-verified) drive WhatsApp order updates and return requests; an idempotent ERP sync turns each order into a GST sales bill and syncs product tax data."
+    },
+    {
       "name": "KaryaUp",
       "period": "Jul 2026 – Present",
       "link": "https://www.karyaup.com",
@@ -123,8 +131,8 @@
       "name": "AIA Engineering",
       "period": "2026",
       "link": "",
-      "tech": "Next.js, TypeScript, React, Tailwind CSS",
-      "description": "Corporate website rebuild from Figma: navigation and mega-menu architecture, Mining pages, AI assistant interface and SEO / AEO / GEO-ready structure."
+      "tech": "Next.js, TypeScript, Payload CMS, Three.js, Amazon Bedrock, AWS CDK",
+      "description": "Corporate platform for a listed manufacturer: embedded CMS with role-based approval workflows, 3D product viewers, legacy redirects, and a grounded RAG assistant with cited answers and an evaluation set."
     },
     {
       "name": "Travebie",
