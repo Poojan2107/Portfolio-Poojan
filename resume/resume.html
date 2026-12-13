@@ -10,7 +10,7 @@
   Rebuild:  npm run resume
 -->
 <style>
-  @page { size: A4; margin: 10mm 13mm; }
+  @page { size: A4; margin: 9mm 13mm; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -27,13 +27,13 @@
     font-size: 10.4pt;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    margin: 9px 0 4px;
+    margin: 7px 0 3px;
     padding-bottom: 2px;
     border-bottom: 1px solid #111;
   }
   .row { display: flex; justify-content: space-between; gap: 12px; }
   .row .right { white-space: nowrap; }
-  .entry { margin-bottom: 5px; }
+  .entry { margin-bottom: 4px; }
   .org { font-weight: bold; }
   .role { font-style: italic; }
   ul { margin: 2px 0 0; padding-left: 15px; }
@@ -55,29 +55,36 @@
 </p>
 
 <h2>Summary</h2>
-<p>Full-stack developer and B.Tech Artificial Intelligence student who builds and ships web products and LLM-powered features end to end, from Figma and database design to deployment. Works across React and Next.js frontends, Node.js APIs, PostgreSQL and MongoDB, and AWS and Vercel hosting.</p>
+<p>Full-stack developer and B.Tech Artificial Intelligence student who builds and ships web products and LLM-powered features end to end, from Figma and database design to deployment. Works across React and Next.js frontends, Node.js APIs, PostgreSQL and MongoDB, and AWS hosting.</p>
 
 <h2>Experience</h2>
 
 <div class="entry">
-  <div class="row"><span><span class="org">13 UTOPiA</span> (digital agency and maker of KaryaUP)</span><span class="right">Jul 2026 - Present</span></div>
+  <div class="row"><span><span class="org">KaryaUP</span> (business management SaaS)</span><span class="right">Jul 2026 - Present</span></div>
+  <div class="row"><span class="role">Full-Stack Developer</span><span class="right">Ahmedabad, India</span></div>
+  <ul>
+    <li>Main engineer on the product website for an all-in-one SaaS with an AI agent: React, Node.js and Express, MongoDB, multilingual, on AWS.</li>
+    <li>Built the blog platform: admin editor and publishing workflow, media on AWS S3 behind CloudFront, and server-generated SEO metadata and sitemaps.</li>
+    <li>Built first-party analytics with IP geolocation and bot filtering, plus region-aware pricing (INR for India, USD elsewhere).</li>
+    <li>Shipped the KAI agent showcase and the site's AI assistant, tuning the Nginx proxy so LLM responses stream in real time.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">13 UTOPiA</span> (digital marketing and web development agency)</span><span class="right">Jul 2026 - Present</span></div>
   <div class="row"><span class="role">Full-Stack Developer (joined as Developer Intern)</span><span class="right">Ahmedabad, India</span></div>
   <ul>
-    <li><b>KaryaUP (company SaaS product):</b> main engineering contributor to the product website after joining; built a first-party analytics dashboard with IP geolocation and bot filtering.</li>
-    <li>Moved media storage to AWS S3 behind the CloudFront CDN, taking heavy assets out of the app bundle.</li>
-    <li>Migrated hosting to Vercel and productionised the KAI agent's streaming chat, tuning Nginx proxy buffering so LLM tokens stream in real time.</li>
-    <li>Added geo-based pricing (INR for India, USD elsewhere) plus the blog and SEO for a single-page React app.</li>
-    <li><b>Client websites built from scratch:</b> AIA Engineering corporate site rebuild (Next.js App Router, Figma to code, AI assistant interface); FormX Consultants (multi-page Next.js site); Navkar Tubes &amp; Tools (React, Express and Zod inquiry APIs, pipe-weight calculator).</li>
-  </ul>
+    <li>Build client websites from scratch, taking Figma designs to production in Next.js, React and TypeScript.</li>
+    <li>Delivered sites across manufacturing, consulting and professional services, including a corporate rebuild for a publicly listed manufacturer, structured for SEO, AEO and GEO.</li>
+      </ul>
 </div>
 
 <div class="entry">
   <div class="row"><span><span class="org">Oneverce</span> (web and AI studio)</span><span class="right">Apr 2025 - Present</span></div>
   <div class="row"><span class="role">Co-Founder &amp; Full-Stack Developer (freelance)</span><span class="right">Ahmedabad, India</span></div>
   <ul>
-    <li><b>Travebie</b> (<a href="https://travebie.com">travebie.com</a>): built an AI travel planner for a tourism client end to end in Next.js and TypeScript, with Gemini-based intent detection, PostgreSQL via Prisma, NextAuth sign-in, Upstash rate limiting and Sentry monitoring.</li>
-    <li>Covered key flows with Playwright end-to-end tests, added PWA offline support and an Expo companion app for admins.</li>
-    <li>Built the studio site with a Gemini-backed website audit tool running as a Vercel serverless function, gated by Vitest, Playwright and axe accessibility checks in GitHub Actions; also built the parArc Design Studio site.</li>
+    <li>Built an AI travel planning platform for a tourism client end to end in Next.js and TypeScript, with Gemini-based intent detection, PostgreSQL via Prisma, Playwright tests, an Expo companion app and Sentry monitoring.</li>
+    <li>Built the studio website with a Gemini-backed website audit tool as a serverless function, gated by Vitest, Playwright and axe accessibility checks in GitHub Actions.</li>
   </ul>
 </div>
 
@@ -86,7 +93,7 @@
 <div class="entry">
   <div class="row"><span><span class="org">OpenBridge</span> | React, TypeScript, Express, Prisma, PostgreSQL, Redis, Gemini API</span><span class="right"><a href="https://openbridgeproject.vercel.app">openbridgeproject.vercel.app</a></span></div>
   <ul>
-    <li>Runner-up at Build with AI (Ahmedabad Developer Club and Google Developer Groups). Matches newcomers to open-source repositories from a skill profile, explains GitHub issues and reviews code with Gemini, and generates a contribution roadmap.</li>
+    <li>Matches newcomers to open-source repositories from a skill profile, explains GitHub issues and reviews code with Gemini, and generates a contribution roadmap.</li>
     <li>GitHub OAuth and webhooks with live updates over server-sent events, Redis caching, rate limiting, encrypted tokens, Vitest API tests, Docker and CI.</li>
   </ul>
 </div>
@@ -105,7 +112,7 @@
   <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Redux Toolkit, Framer Motion, Vite, React Native (Expo)</p>
   <p><b>Backend and data:</b> Node.js, Express, REST APIs, Prisma, PostgreSQL, MongoDB, Redis, SQLite, Zod</p>
   <p><b>AI:</b> LLM integration (Gemini API, Claude API), prompt design, streaming responses, scikit-learn, pandas</p>
-  <p><b>Cloud and tooling:</b> AWS (S3, CloudFront), Vercel, Render, Docker, GitHub Actions, Nginx, Playwright, Vitest, Jest, Git</p>
+  <p><b>Cloud and tooling:</b> AWS (S3, CloudFront, EC2), Vercel, Render, Docker, GitHub Actions, Nginx, Playwright, Vitest, Jest, Git</p>
 </div>
 
 <h2>Education</h2>
