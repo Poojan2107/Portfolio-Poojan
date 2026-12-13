@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#0A0A0A"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#FFFFFF">PS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M17 13h17a12.5 12.5 0 0 1 0 25h-8v13h-9zM26 21.5v8h8a4 4 0 0 0 0-8z"/>
+  <circle cx="46.5" cy="46.5" r="4.5" fill="#FFFFFF"/>
 </svg>
