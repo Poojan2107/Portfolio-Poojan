@@ -216,20 +216,148 @@ export const EDUCATION = [
 export const CASE_STUDIES = [
   {
     title: 'KaryaUp',
-    tagline: 'All-in-one business management platform with an AI agent',
+    tagline: 'Product website for an all-in-one business platform',
     context: 'Product · KaryaUp',
     status: 'Live',
-    body: 'I\'m the main engineer on the product website. It runs on AWS in multiple languages, with a blog platform and admin editor, first-party analytics, region-aware pricing, and an AI assistant that streams its answers.',
-    logos: ['react', 'nodejs', 'mongodb', 'aws', 'openai'],
+    body: 'Main contributor to the website that markets and sells KaryaUp: product pages in several languages, a blog platform with its own editor, first-party analytics, and an AI assistant grounded in the product.',
+    logos: ['react', 'nodejs', 'express', 'mongodb', 'aws', 'openai'],
     live: 'https://www.karyaup.com/',
+    study: {
+      role: 'Main contributor to the website repository, from features through production fixes.',
+      problem:
+        'KaryaUp brings projects, CRM and leads, HR and payroll, chat and AI agents into one workspace. Its website has to explain a broad product clearly, rank in search, capture leads and let the team publish and measure content without a developer.',
+      built: [
+        'React and Vite front end for feature, solution, template and pricing pages, plus the KAI Agent showcase, translated with i18next.',
+        'Node.js and Express API for the blog, uploads, analytics and the assistant.',
+        'Blog platform: rich-text admin editor, publishing and author handling, media on AWS S3 behind CloudFront, and slugs, meta descriptions and Open Graph images generated on the server.',
+        'First-party analytics: sessions and visitors, device detection, IP geolocation and cached summaries, next to Google Analytics 4 reports.',
+        'Website assistant on the OpenAI API with a product-grounded prompt, replies in the visitor’s language and a hand-off to book a demo.',
+        'Machine-readable discovery files (llms.txt and agent and AI catalogue cards) so AI answer engines describe the product correctly.',
+      ],
+      decisions: [
+        { title: 'Count real visitors only', text: 'Analytics drop bots, crawlers, uptime monitors, headless browsers and local development traffic before anything is counted, so reports reflect people.' },
+        { title: 'Real HTML for every route', text: 'The build generates a static fallback for each client-side route, so deep links and crawlers get a proper page instead of an error.' },
+        { title: 'Content edits without deploys', text: 'Blog posts, authors and images are managed in the admin editor and stored outside the bundle, so marketing ships content on its own.' },
+      ],
+      challenges: [
+        { title: 'Blog API crashing in production', text: 'An HTML sanitiser pulled in a DOM library that would not load in the serverless runtime. I replaced it with a dependency-free sanitiser and the API came back.' },
+        { title: 'Animation flicker on the KAI page', text: 'The hero animation flickered once deployed. I isolated the layers that the browser kept recompositing and kept the animation smooth without the flashes.' },
+      ],
+    },
   },
   {
     title: 'AIA Engineering',
-    tagline: 'Corporate website rebuild for a listed industrial manufacturer',
+    tagline: 'Corporate platform and CMS for a listed industrial manufacturer',
     context: 'Client work · 13UTOPiA',
     status: 'Client project',
-    body: 'Built from scratch at 13UTOPiA, from Figma designs to production-ready Next.js pages. I owned the site architecture and navigation, the Home, Quarry and Mining sections, the AI assistant interface, and a page structure designed for search and AI answer engines.',
-    logos: ['nextjs', 'typescript', 'react', 'tailwind', 'figma'],
+    body: 'Main developer on a full rebuild: Next.js site, an embedded CMS with role-based approval workflows, 3D product viewers, a safe migration from the old site, and an AWS deployment design.',
+    logos: ['nextjs', 'typescript', 'payload', 'threejs', 'docker', 'aws'],
+    study: {
+      role: 'Main developer on the platform, working from Figma designs with the 13UTOPiA team.',
+      problem:
+        'A publicly listed manufacturer needed its corporate website rebuilt: solutions by industry, product pages, investors, careers and sustainability. Staff had to edit content with sign-off before anything went live, and the move off the old site could not lose search traffic.',
+      built: [
+        'Next.js App Router site where one route registry drives routing, navigation, breadcrumbs and the sitemap; each page type renders through a template, and tests fail if content or links are missing.',
+        'Payload CMS inside the same deploy, with collections for jobs, applications, investor documents, directors, committees, case studies and enquiries.',
+        'A configurable approval workflow engine: multi-step sign-off by role, a review queue, an audit trail of approval events and a site refresh on publish.',
+        'Interactive 3D views of grinding mills and wear parts with Three.js; models stay out of git and sync from a checksum manifest.',
+        'Old-site migration: permanent redirects for moved pages, gone responses for retired ones, and an exportable redirect map.',
+        'Structured data, sitemap and llms.txt for search and AI answer engines; security headers and a content security policy; a contact form with validation, a honeypot and rate limiting.',
+      ],
+      decisions: [
+        { title: 'Content behind an adapter', text: 'Pages read content through one interface, so the source moved from local files to the CMS without touching any page.' },
+        { title: 'Approval as configuration', text: 'Workflows are records, not code: which collections need sign-off, which roles approve each step, and whether self-approval is allowed.' },
+        { title: 'Fail fast in production', text: 'The container refuses to start without required settings, and every non-production environment is hidden from search engines.' },
+      ],
+      challenges: [
+        { title: 'Engineering accuracy in 3D', text: 'Liners and mill parts had to match the client’s own drawings. I corrected orientations, segments and lighting part by part until each view matched.' },
+        { title: '3D models without a heavy repo', text: 'Model files stay out of git. A manifest of sizes and checksums lives in the repo, and every developer\'s dev server downloads and verifies only the models that changed.' },
+      ],
+    },
+  },
+  {
+    title: 'Grounded AI assistant',
+    tagline: 'Retrieval-augmented Q&A for an industrial company website',
+    context: 'Client work · 13UTOPiA',
+    status: 'Pre-launch',
+    body: 'A standalone assistant that answers only from the company’s published content, cites its sources, refuses what it must not answer and hands off to a human. Designed for Amazon Bedrock.',
+    logos: ['typescript', 'nodejs', 'aws', 'claude', 'zod', 'githubactions'],
+    study: {
+      role: 'Designed and built the service end to end: contract, pipeline, ingestion, evaluation and infrastructure as code.',
+      problem:
+        'Buyers ask detailed questions about parts, materials and compatible equipment. A wrong answer about a size, a price or a competitor is a real business risk, so the assistant must answer only from approved content and know when to stop.',
+      built: [
+        'A typed contract shared with the website: request schema and a Server-Sent Events stream of answer text, citations, hand-off and completion.',
+        'An answer pipeline: rule checks, a model guardrail, follow-up resolution, range and coverage checks, retrieval, then an answer with source markers.',
+        'An output check on every answer before it is streamed: every number must appear in the sources, with no prices, competitor judgements or internal text.',
+        'Ingestion adapters that crawl the new site and the current site, add hand-curated sourced facts, and build the knowledge-base corpus.',
+        'A golden question set covering facts, edge cases, boundary cases and prompt attacks, with separate runners for retrieval and for end-to-end behaviour.',
+        'AWS CDK stack: corpus bucket, vector index, Bedrock Knowledge Base and Guardrail, a sessions table and a streaming Lambda.',
+      ],
+      decisions: [
+        { title: 'Our own orchestration', text: 'Retrieval and generation are separate calls rather than one managed call, so refusals, the weak-evidence cut-off, citations and streaming stay in our code and can be tested step by step.' },
+        { title: 'Rules outside the model', text: 'Prompt attacks, prices, guarantees and competitor claims are decided by deterministic rules before retrieval, so safety does not depend on the model following instructions.' },
+        { title: 'Works without a model', text: 'The same pipeline runs locally with keyword search and extractive answers. It is the CI evaluation, the development server and the fallback if the model is unavailable.' },
+      ],
+      challenges: [
+        { title: 'Comparisons versus competitor claims', text: 'Some equipment makers are also competitors. The rule: naming a maker to find a compatible part is answered; judging a competitor is refused. Boundary tests encode it.' },
+        { title: 'Building before the website existed', text: 'The assistant was built against a contract and a mock server while the new site was still being designed, and citations target page IDs that get URLs later.' },
+      ],
+    },
+  },
+  {
+    title: 'Retail commerce operations',
+    tagline: 'Order messaging and ERP sync for a fashion retailer on Shopify',
+    context: 'Client work',
+    status: 'Client project',
+    body: 'Node.js services that send WhatsApp order updates from Shopify events, take return and exchange requests, and turn every online order into a tax-correct sales bill in the store’s ERP.',
+    logos: ['nodejs', 'express', 'shopify', 'whatsapp', 'docker', 'render'],
+    study: {
+      role: 'Sole developer, working directly with the store team.',
+      problem:
+        'The store sells online through Shopify but keeps accounts and stock in a separate ERP. Online orders had to reach the ERP as proper sales bills, and customers needed updates on WhatsApp after ordering.',
+      built: [
+        'Shopify webhooks for order created, fulfilled, updated and cancelled, verified with HMAC signatures.',
+        'WhatsApp order updates through the Meta Cloud API using approved message templates: confirmation with invoice link, shipped, in transit, delivered, cancelled.',
+        'Return and exchange intake linked from the customer’s order page, plus a team inbox with auto-replies.',
+        'Middleware that turns each order into an ERP sales bill with line items, shipping and discounts, applying CGST and SGST or IGST depending on the delivery state.',
+        'Product master sync from Shopify with HSN codes and GST rates from product metafields or per-SKU overrides.',
+        'Preflight checks, a webhook simulator and a WhatsApp test script; deployed with Docker on Render.',
+      ],
+      decisions: [
+        { title: 'Idempotent sync', text: 'Each order is recorded once against its ERP bill, so webhook retries never create duplicate bills.' },
+        { title: 'One channel per job', text: 'Sign-in codes stay on SMS and order updates go to WhatsApp, agreed with the store so customers know where to look.' },
+      ],
+      challenges: [
+        { title: 'Sign-in outage that was not ours', text: 'Customers could not sign in. I traced it to a third-party login app that had lost its shop access token and gave the store the exact fix.' },
+      ],
+    },
+  },
+  {
+    title: '13UTOPiA website',
+    tagline: 'Award-style agency site with WebGL and scroll-driven motion',
+    context: 'Company · 13UTOPiA',
+    status: 'In development',
+    body: 'Rebuilding the agency’s own website: scroll-driven storytelling, a WebGL portfolio, service pages for each practice, and SEO built in from the start.',
+    logos: ['nextjs', 'react', 'typescript', 'threejs', 'gsap', 'framer'],
+    study: {
+      role: 'Main developer on the repository.',
+      problem:
+        'An agency that sells brand, web and growth work needs a site that demonstrates the craft itself while still loading fast and ranking well.',
+      built: [
+        'Next.js 16 with React 19 and TypeScript; CSS Modules with design tokens instead of a utility framework.',
+        'Homepage with a preloader, a 3D hero, scroll-driven sections and an outcomes and work carousel.',
+        'Service overview and detail pages for each practice, generated from typed content.',
+        'A WebGL portfolio showcase built with Three.js.',
+        'Smooth scrolling with Lenis, motion with GSAP and Framer Motion, a magnetic cursor and an ambient background.',
+        'Metadata builder, JSON-LD schema, sitemap and robots generated from the app.',
+      ],
+      decisions: [
+        { title: 'No unverified claims', text: 'Any business fact not yet confirmed is marked in the content as needing input, so placeholder numbers can never ship by accident.' },
+        { title: 'Licensed assets only', text: 'Fonts and reference material are checked before shipping, and prototype and reference folders are kept out of the build.' },
+      ],
+      challenges: [],
+    },
   },
   {
     title: 'Travebie',
