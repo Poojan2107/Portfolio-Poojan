@@ -5,14 +5,9 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores([
-    'dist',
-    '.email-rewrite-work/**',
-    '.me-mode-profile/**',
-    'node_modules/**',
-  ]),
+  globalIgnores(['dist']),
   {
-    files: ['src/**/*.{js,jsx}', '*.{js,jsx}', 'vite.config.js', 'eslint.config.js'],
+    files: ['**/*.{js,jsx}'],
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
