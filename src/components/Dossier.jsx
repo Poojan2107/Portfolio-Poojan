@@ -5,10 +5,10 @@ const Dossier = () => {
   const [activeTab, setActiveTab] = useState('about');
 
   const tabs = [
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'journey', label: 'Journey' },
-    { id: 'missions', label: 'Focus' }
+    { id: 'about', label: 'ABOUT.sys' },
+    { id: 'skills', label: 'SKILLS.cfg' },
+    { id: 'journey', label: 'JOURNEY.log' },
+    { id: 'missions', label: 'ACTIVE_MISSIONS.sh' }
   ];
 
   const currentlyLearning = [
@@ -23,9 +23,9 @@ const Dossier = () => {
     { year: "2024", text: "Started B.Tech in Artificial Intelligence at Gandhinagar Institute of Technology (2024–2028)." },
     { year: "2024–25", text: "Built full-stack foundations: React, Node, Express, MongoDB, and early AI API integrations." },
     { year: "2026 Q2–Q3", text: "Shipped OpenBridge — Runner-Up at Build With AI Ahmedabad." },
-    { year: "2026 Q2–Q3", text: "Oneverce freelance — launched Travebie (travebie.com)." },
-    { year: "2026", text: "Joined KaryaUp (SaaS) & 13 UTOPIA (agency clients) as Full Stack Developer." },
-    { year: "2026", text: "Agency track: built FormX, AIA, and Navkar from scratch." },
+    { year: "2026 Q2–Q3", text: "College side hustle: Oneverce with a friend — launched Travebie (travebie.com)." },
+    { year: "2026", text: "Joined KaryaUp (SaaS) + 13 UTOPIA (agency clients) as Full Stack Developer." },
+    { year: "2026", text: "Agency track: built FormX, AIA, and Navkar from scratch; shipped 13 UTOPIA portal." },
     { year: "2026 Jul–Sep", text: "SaaS track @ KaryaUp — inherited MVP → primary web contributor (~96% post-join commits)." },
     { year: "2026 NOW", text: "Owning productionization on KaryaUp; continue client delivery on 13 UTOPIA." }
   ];
@@ -33,21 +33,21 @@ const Dossier = () => {
   const activeMissions = [
     { label: "Full Stack Developer — KaryaUp SaaS + 13 UTOPIA agency", status: true },
     { label: "FormX · AIA · Navkar — greenfield client builds shipped", status: true },
-    { label: "Travebie — Oneverce freelance delivered", status: true },
+    { label: "Travebie — college freelancing side hustle (live)", status: true },
     { label: "Deepen System Design & Advanced DSA", status: false },
     { label: "Build scalable full-stack & AI software systems", status: false }
   ];
 
   return (
-    <section id="about" style={{ position: 'relative', overflow: 'hidden', padding: '6rem 0', background: 'var(--bg-primary)' }}>
+    <section id="dossier" style={{ position: 'relative', overflow: 'hidden', padding: '6rem 0', background: 'var(--bg-primary)' }}>
       <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: '1400px', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
         
         {/* Section Header */}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '2rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '2rem' }}>
            <h2 style={{ fontSize: 'clamp(3rem, 8vw, 10rem)', fontWeight: '900', color: '#fff', margin: 0, lineHeight: 0.8, fontFamily: 'var(--font-display)', letterSpacing: '-3px' }}>
-              ABOUT
+              DOSSIER
            </h2>
-           <span style={{ fontSize: '1.2rem', color: '#666', fontFamily: 'var(--font-code)', letterSpacing: '2px', textTransform: 'uppercase' }}>[ Profile ]</span>
+           <span style={{ fontSize: '1.2rem', color: '#666', fontFamily: 'var(--font-code)', letterSpacing: '2px', textTransform: 'uppercase' }}>[ / System Index ]</span>
         </div>
 
         {/* Outer Split Layout */}
@@ -79,7 +79,7 @@ const Dossier = () => {
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'rgba(255,255,255,0.05)' }} />
               </div>
               <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.75rem', color: '#666', letterSpacing: '1px' }}>
-                GUEST@POOJAN:~
+                GUEST@OS-POOJAN: ~
               </span>
             </div>
 
@@ -130,16 +130,16 @@ const Dossier = () => {
                   >
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                       <p style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 'bold' }}>
-                        Poojan P. Shrivastav
+                        // IDENTITY: POOJAN P. SHRIVASTAV
                       </p>
                       <p>
-                        B.Tech AI student (GIT, 2024–2028). Full Stack Developer under one organization: KaryaUp (company SaaS) + 13 UTOPIA (digital agency clients). Freelance co-founder work under Oneverce / Travebie.
+                        B.Tech AI student (GIT, 2024–2028). Full Stack Developer under one organization: KaryaUp (company SaaS) + 13 UTOPIA (digital agency clients). Separate college freelancing side hustle: Oneverce / Travebie.
                       </p>
                       <p style={{ borderLeft: '2px solid #fff', paddingLeft: '1rem', color: '#fff' }}>
-                        Now: KaryaUp primary web contributor (~96% post-join) · 13 UTOPIA greenfield clients FormX, AIA, Navkar · Oneverce freelance (Travebie) · OpenBridge Runner-Up.
+                        Now: KaryaUp primary web contributor (~96% post-join) · 13 UTOPIA greenfield clients FormX, AIA, Navkar + agency portal · Oneverce side hustle (Travebie) · OpenBridge Runner-Up.
                       </p>
                       <p style={{ color: '#666', marginTop: '1rem' }}>
-                        Real software is measured by production impact and shipping — not demos.
+                        &gt; CORE_BELIEF: Real software is measured by production impact and shipping, not demos.
                       </p>
                     </div>
                   </motion.div>
@@ -154,7 +154,7 @@ const Dossier = () => {
                     transition={{ duration: 0.2 }}
                   >
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                      <p style={{ color: '#fff', fontWeight: 'bold' }}>Primary stack</p>
+                      <p style={{ color: '#fff', fontWeight: 'bold' }}>// PRIMARY STACK CAPABILITIES</p>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                         <p><span style={{ color: '#fff' }}>Frontend:</span> React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS</p>
                         <p><span style={{ color: '#fff' }}>Backend:</span> Node.js, Express.js, REST APIs, Authentication, WebSockets</p>
@@ -175,7 +175,7 @@ const Dossier = () => {
                     transition={{ duration: 0.2 }}
                   >
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxHeight: '300px', overflowY: 'auto', paddingRight: '1rem' }}>
-                      <p style={{ color: '#fff', fontWeight: 'bold' }}>Timeline</p>
+                      <p style={{ color: '#fff', fontWeight: 'bold' }}>// CHRONOLOGICAL SHIPPING LOG</p>
                       {journeyLog.map((log, idx) => (
                         <div key={idx} style={{ display: 'flex', gap: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.03)', paddingBottom: '0.6rem' }}>
                           <span style={{ color: '#fff', fontWeight: 'bold' }}>[{log.year}]</span>
@@ -195,7 +195,7 @@ const Dossier = () => {
                     transition={{ duration: 0.2 }}
                   >
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                      <p style={{ color: '#fff', fontWeight: 'bold' }}>Current focus</p>
+                      <p style={{ color: '#fff', fontWeight: 'bold' }}>// ACTIVE MISSIONS & ROADMAP</p>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                         {activeMissions.map((mission, idx) => (
                           <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -218,7 +218,7 @@ const Dossier = () => {
                         ))}
                       </div>
                       <p style={{ color: '#666', fontSize: '0.75rem', marginTop: '1rem' }}>
-                        Checked items are shipped; open items are active goals.
+                        * Goals represent target zones of exploration and production shipping.
                       </p>
                     </div>
                   </motion.div>
@@ -238,10 +238,10 @@ const Dossier = () => {
             justifyContent: 'center'
           }} className="currently-learning-card">
             <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', color: '#666', letterSpacing: '2px', textTransform: 'uppercase' }}>
-              [ Learning ]
+              [ PIPELINE GROWTH ]
             </span>
             <h4 style={{ color: '#fff', fontSize: '1.5rem', fontFamily: 'var(--font-display)', marginTop: '0.5rem', marginBottom: '2rem', textTransform: 'uppercase', letterSpacing: '-1px' }}>
-              Currently learning
+              CURRENTLY LEARNING
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', fontFamily: 'var(--font-code)', fontSize: '0.85rem' }}>
               {currentlyLearning.map((item, idx) => (
