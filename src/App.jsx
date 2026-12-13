@@ -12,7 +12,6 @@ import StackMarquee from './components/StackMarquee';
 import Contact from './components/Contact';
 import ReactiveBackground from './components/ReactiveBackground';
 import HeroicIntro from './components/HeroicIntro';
-import CustomCursor from './components/CustomCursor';
 import ResumeModal from './components/ResumeModal';
 import { PERSONAL_DETAILS } from './constants';
 
@@ -96,7 +95,6 @@ function App() {
                   opacity: 0.3
               }}></div>
 
-              <CustomCursor />
               <Navbar onOpenResume={() => setIsResumeOpen(true)} />
               <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
               
