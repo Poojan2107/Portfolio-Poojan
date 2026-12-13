@@ -19,16 +19,49 @@ export const PERSONAL_DETAILS = {
 };
 
 export const ABOUT = {
+  // Large statement; words light up as the visitor scrolls. Words wrapped in *asterisks* are emphasised.
+  statement:
+    'I turn ideas into *software* people actually use: products, platforms and *AI features*, from the first commit to the live site.',
   paragraphs: [
-    "I'm a software engineer studying for a B.Tech in Artificial Intelligence. I started with full-stack web development and moved into product engineering: frontends, APIs, databases, AI integrations, deployment and production debugging.",
-    'Today I build company products and client platforms at 13 UTOPiA and KaryaUP. I care about software that solves a real problem for the people using it, not technology demos.',
+    "I'm studying for a B.Tech in Artificial Intelligence and work as a full-stack developer. I started with web development and grew into product engineering: frontends, APIs, databases, AI integrations, deployment and production debugging.",
+    'I care about software that solves a real problem for the people using it, not technology demos.',
   ],
-  facts: [
-    { label: 'Currently', value: 'Full-Stack Developer · 13 UTOPiA · KaryaUP' },
-    { label: 'Studying', value: 'B.Tech in Artificial Intelligence · 2028' },
-    { label: 'Focus', value: 'Full-stack products · LLM applications' },
-    { label: 'Based in', value: 'Ahmedabad, India' },
-  ],
+  now: {
+    label: 'Now',
+    title: 'Full-Stack Developer',
+    detail: '13 UTOPiA · building KaryaUP and client platforms',
+  },
+  degree: {
+    label: 'Studying',
+    title: 'B.Tech in Artificial Intelligence',
+    detail: 'Gandhinagar Institute of Technology',
+    start: '2024-07-01',
+    end: '2028-06-30',
+    span: '2024 — 2028',
+  },
+  cofounded: {
+    label: 'Co-founded',
+    title: 'Oneverce',
+    detail: 'Web and AI studio · freelance client builds',
+  },
+  focus: {
+    label: 'Focus',
+    items: ['Full-stack products', 'LLM applications', 'Product engineering'],
+  },
+  recognition: {
+    label: 'Recognition',
+    title: 'Runner-up · Build with AI',
+    detail: 'Ahmedabad Developer Club × Google Developer Groups',
+  },
+  principles: {
+    label: 'How I work',
+    items: [
+      { title: 'Own it end to end', text: 'Design, code, deploy and fix in production.' },
+      { title: 'Ship, then sharpen', text: 'Get it in front of people early, then refine.' },
+      { title: 'Plain over clever', text: 'Code and words the next person can follow.' },
+    ],
+  },
+  location: { label: 'Based in', title: 'Ahmedabad, India', timeZone: 'Asia/Kolkata' },
 };
 
 // ---------------------------------------------------------------- Tech stack
@@ -156,11 +189,6 @@ export const EDUCATION = [
     org: 'Gandhinagar Institute of Technology',
     detail: 'B.Tech in Artificial Intelligence · Gandhinagar University',
     period: '2024 — 2028',
-  },
-  {
-    org: 'Red & White Multimedia Education',
-    detail: 'Full-stack (MERN) development program',
-    period: 'Completed',
   },
 ];
 
