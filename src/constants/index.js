@@ -179,8 +179,9 @@ export const EXPERIENCE = [
     kind: 'Employment',
     summary: 'Digital marketing, SEO and web development agency in Ahmedabad.',
     points: [
-      'Build client websites from scratch, taking Figma designs to production in Next.js and React.',
-      'Delivered sites across manufacturing, consulting and professional services, including a corporate website rebuild for a publicly listed industrial manufacturer.',
+      'Build client websites from scratch across manufacturing, consulting and professional services, taking Figma designs to production in Next.js and React.',
+      'Co-developed a corporate platform for a publicly listed industrial manufacturer, now submitted to the client\'s board, and built its grounded AI assistant, which runs on the preview site.',
+      'Helped win two platform decisions with the client: Next.js over WordPress, and an in-house assistant over a third-party chatbot vendor.',
       'Structure every site for search and AI answer engines (SEO, AEO, GEO) and build validated inquiry and lead-capture APIs.',
     ],
     logos: ['nextjs', 'react', 'typescript', 'tailwind', 'nodejs', 'figma'],
@@ -249,11 +250,11 @@ export const CASE_STUDIES = [
     title: 'AIA Engineering',
     tagline: 'Corporate platform and CMS for a listed industrial manufacturer',
     context: 'Client work · 13UTOPiA',
-    status: 'Client project',
-    body: 'Main developer on a full rebuild: Next.js site, an embedded CMS with role-based approval workflows, 3D product viewers, a safe migration from the old site, and an AWS deployment design.',
+    status: 'Submitted to the board',
+    body: 'Co-developed a full rebuild: Next.js site, an embedded CMS with role-based approval workflows, 3D product viewers, a safe migration from the old site, and an AWS deployment setup. Design was supplied; 13UTOPiA developed it.',
     logos: ['nextjs', 'typescript', 'payload', 'threejs', 'docker', 'aws'],
     study: {
-      role: 'Main developer on the platform, working from Figma designs with the 13UTOPiA team.',
+      role: 'One of two 13UTOPiA developers on the platform, building from the supplied Figma designs. The design is not ours; the development is.',
       problem:
         'A publicly listed manufacturer needed its corporate website rebuilt: solutions by industry, product pages, investors, careers and sustainability. Staff had to edit content with sign-off before anything went live, and the move off the old site could not lose search traffic.',
       built: [
@@ -267,6 +268,7 @@ export const CASE_STUDIES = [
       decisions: [
         { title: 'Content behind an adapter', text: 'Pages read content through one interface, so the source moved from local files to the CMS without touching any page.' },
         { title: 'Approval as configuration', text: 'Workflows are records, not code: which collections need sign-off, which roles approve each step, and whether self-approval is allowed.' },
+        { title: 'Next.js over WordPress', text: 'The client weighed rebuilding on WordPress. We made the case for a custom Next.js platform with an embedded CMS, and won it.' },
         { title: 'Fail fast in production', text: 'The container refuses to start without required settings, and every non-production environment is hidden from search engines.' },
       ],
       challenges: [
@@ -279,11 +281,11 @@ export const CASE_STUDIES = [
     title: 'Grounded AI assistant',
     tagline: 'Retrieval-augmented Q&A for an industrial company website',
     context: 'Client work · 13UTOPiA',
-    status: 'Pre-launch',
-    body: 'A standalone assistant that answers only from the company’s published content, cites its sources, refuses what it must not answer and hands off to a human. Designed for Amazon Bedrock.',
+    status: 'In preview',
+    body: 'A standalone assistant that answers only from the company’s published content, cites its sources, refuses what it must not answer and hands off to a human. It runs on the preview site; connecting it to Amazon Bedrock is next.',
     logos: ['typescript', 'nodejs', 'aws', 'claude', 'zod', 'githubactions'],
     study: {
-      role: 'Designed and built the service end to end: contract, pipeline, ingestion, evaluation and infrastructure as code.',
+      role: 'Built the service end to end: contract, pipeline, ingestion, evaluation and infrastructure as code. The client was considering a third-party chatbot vendor; we made the case for building it in-house, and won it.',
       problem:
         'Buyers ask detailed questions about parts, materials and compatible equipment. A wrong answer about a size, a price or a competitor is a real business risk, so the assistant must answer only from approved content and know when to stop.',
       built: [
