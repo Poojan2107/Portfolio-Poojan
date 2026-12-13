@@ -140,7 +140,7 @@ export const EXPERIENCE = [
     org: 'Oneverce',
     url: 'https://www.onevercesolution.in/',
     role: 'Co-Founder & Full-Stack Developer',
-    period: '2025 — Present',
+    period: 'Apr 2025 — Present',
     kind: 'Co-founded',
     summary: 'Web and AI studio co-founded with college peers. I still take on freelance client builds through it, alongside my role at 13 UTOPiA.',
     points: [
@@ -206,9 +206,10 @@ export const CASE_STUDIES = [
     title: 'OpenBridge',
     tagline: 'AI onboarding platform for open-source newcomers',
     context: 'Runner-up · Build with AI (ADC × GDG)',
-    status: 'Paused',
-    body: 'Recommends repositories from a skill profile, explains complex GitHub issues with Gemini, and generates a step-by-step contribution roadmap.',
-    logos: ['nextjs', 'typescript', 'gemini', 'mongodb', 'tailwind'],
+    status: 'Live',
+    body: 'Recommends repositories from a skill profile, explains complex GitHub issues with Gemini, reviews code and generates a step-by-step contribution roadmap.',
+    logos: ['react', 'typescript', 'express', 'prisma', 'postgresql', 'gemini'],
+    live: 'https://openbridgeproject.vercel.app/',
     code: 'https://github.com/Poojan2107/OpenBridge',
   },
   {
@@ -222,11 +223,11 @@ export const CASE_STUDIES = [
   },
   {
     title: 'ProductNexus',
-    tagline: 'Terminal-style inventory command center',
+    tagline: 'Keyboard-first inventory manager',
     context: 'Personal',
     status: 'Project',
-    body: 'MERN inventory app with a terminal-inspired interface, deployed across Vercel and Render.',
-    logos: ['react', 'nodejs', 'express', 'mongodb', 'vercel', 'render'],
+    body: 'MERN inventory app with a Ctrl+K command palette, role-based access, Cloudinary image uploads and an activity log of every change.',
+    logos: ['react', 'redux', 'nodejs', 'express', 'mongodb'],
     code: 'https://github.com/Poojan2107/Product-Nexus',
   },
 ];
