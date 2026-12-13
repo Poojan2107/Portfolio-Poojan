@@ -97,8 +97,9 @@
       "location": "Ahmedabad",
       "bullets": [
         "Build client websites from Figma to production in Next.js, React and TypeScript across manufacturing, consulting and professional services, structured for SEO, AEO and GEO.",
-        "Main developer on a corporate platform for a publicly listed manufacturer: Next.js, embedded Payload CMS with role-based approval workflows, Three.js product viewers, Docker for AWS ECS.",
-        "Built its grounded RAG assistant on Amazon Bedrock: policy rules, cited retrieval, output checks before SSE streaming, a golden-set evaluation and AWS CDK."
+        "Co-developed a corporate platform for a publicly listed manufacturer, now with the client's board: Next.js, Payload CMS with role-based approval workflows, Three.js product viewers.",
+        "Built its grounded RAG assistant, live on the preview site: policy rules, cited retrieval, output checks before SSE streaming, a golden-set evaluation, AWS CDK for Bedrock.",
+        "Helped win two platform decisions with the client: Next.js over WordPress, and an in-house assistant over a third-party chatbot vendor."
       ]
     },
     {
@@ -129,7 +130,7 @@
     },
     {
       "name": "AIA Engineering",
-      "period": "2026",
+      "period": "2026 (with the client's board)",
       "link": "",
       "tech": "Next.js, TypeScript, Payload CMS, Three.js, Amazon Bedrock, AWS CDK",
       "description": "Corporate platform for a listed manufacturer: embedded CMS with role-based approval workflows, 3D product viewers, legacy redirects, and a grounded RAG assistant with cited answers and an evaluation set."
