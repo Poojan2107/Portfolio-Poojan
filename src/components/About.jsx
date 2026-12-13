@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ABOUT } from '../constants';
 import SectionHead from './SectionHead';
@@ -74,18 +74,6 @@ const Label = ({ children, live }) => (
   </span>
 );
 
-const LocalTime = ({ timeZone }) => {
-  const format = () =>
-    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone }).format(new Date());
-  const [time, setTime] = useState(format);
-  useEffect(() => {
-    const t = setInterval(() => setTime(format()), 15000);
-    return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeZone]);
-  return <span className="about-clock">{time} <small>IST</small></span>;
-};
-
 // Share of the degree completed, drawn as a line with no number on it.
 const degreeProgress = ({ start, end }) => {
   const s = new Date(start).getTime();
@@ -119,8 +107,8 @@ const About = () => {
 
           <Tile className="about-tile--place" delay={0.05}>
             <Label>{location.label}</Label>
-            <LocalTime timeZone={location.timeZone} />
-            <p>{location.title}</p>
+            <h3 className="about-place">{location.title}</h3>
+            <p>{location.detail}</p>
           </Tile>
 
           <Tile className="about-tile--degree" delay={0.1}>
