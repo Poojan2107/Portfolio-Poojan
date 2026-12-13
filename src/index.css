@@ -238,17 +238,6 @@ body {
   gap: 2rem;
   align-content: start;
 }
-.about__photo {
-  display: block;
-  width: 100%;
-  max-width: 280px;
-  aspect-ratio: 1;
-  height: auto;
-  object-fit: cover;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  filter: grayscale(1) contrast(1.05);
-}
 .about__facts {
   margin: 0;
   display: grid;
@@ -684,7 +673,6 @@ body {
 @media (max-width: 900px) {
   .section { padding: 5rem 0; }
   .about { grid-template-columns: 1fr; gap: 2.5rem; }
-  .about__photo { max-width: 200px; }
   .timeline__item { grid-template-columns: 1fr; gap: 1rem; }
   .timeline__meta { flex-direction: row; gap: 1rem; align-items: baseline; }
   .sites a { grid-template-columns: 1fr auto; row-gap: 0.25rem; }
