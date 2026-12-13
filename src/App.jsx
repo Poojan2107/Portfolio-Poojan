@@ -160,7 +160,7 @@ function App() {
               </motion.div>
 
               <div style={{ position: 'relative' }}>
-                <Hero onOpenResume={() => setIsResumeOpen(true)} />
+                <Hero />
               </div>
 
               <div style={{ position: 'relative' }}>
