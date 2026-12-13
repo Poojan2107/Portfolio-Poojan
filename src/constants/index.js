@@ -218,7 +218,7 @@ export const CASE_STUDIES = [
     status: 'Project',
     body: 'Random Forest credit-risk model served from Python behind an Express API, with a React dashboard showing which inputs drove each assessment.',
     logos: ['python', 'scikitlearn', 'react', 'express'],
-    code: 'https://github.com/Poojan2107/NeuralCredit_',
+    code: 'https://github.com/Poojan2107/NeuralCredit',
   },
   {
     title: 'ProductNexus',
