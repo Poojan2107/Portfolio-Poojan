@@ -3,8 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from 'react-icons/fa';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Dossier from './components/Dossier';
-import Philosophy from './components/Philosophy';
 import TechStack from './components/TechStack';
 import Education from './components/Education';
 import Missions from './components/Missions';
@@ -161,14 +159,6 @@ function App() {
 
               <div style={{ position: 'relative' }}>
                 <Hero />
-              </div>
-
-              <div style={{ position: 'relative' }}>
-                <Dossier />
-              </div>
-
-              <div style={{ position: 'relative' }}>
-                <Philosophy />
               </div>
 
               <div style={{ position: 'relative' }}>
