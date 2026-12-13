@@ -30,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -571,7 +572,7 @@ body {
 }
 .case__links {
   display: flex;
-  min-height: 1.75rem;
+  min-height: 2.1rem;
   gap: 1rem;
   align-items: center;
   font-family: var(--font-code);
@@ -587,6 +588,20 @@ body {
   padding-bottom: 2px;
 }
 .case__links a:hover { border-color: #fff; }
+.case__study {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.case__study:hover { background: transparent; color: #fff; }
 .case__private { color: #555; }
 
 .github-more {
@@ -893,10 +908,118 @@ body {
 .entwickler-toast__title { color: #fff; font-weight: 700; }
 .entwickler-toast__body { color: #aaa; font-size: 0.9rem; line-height: 1.5; }
 
-/* Work grid below desktop: two equal columns, then one. Six cards always fill whole rows. */
-@media (max-width: 1099px) {
-  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 700px) {
+/* Work grid: three equal columns, then one. Nine cards always fill whole rows. */
+@media (max-width: 959px) {
   .cases { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Case study panel */
+.study-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+}
+.study {
+  position: relative;
+  width: min(760px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3.5rem 3rem 4rem;
+  background: #0b0b0c;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+.study__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: -2rem -1.5rem 0 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 11, 12, 0.9);
+  color: #fff;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+.study__close:hover { border-color: #fff; }
+.study__head .case__top { padding-right: 3.5rem; }
+.study__head { padding-bottom: 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.study__head h2 {
+  margin: 1.25rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #fff;
+}
+.study__tagline { margin: 0 0 1rem; color: #aaa; font-size: 1.05rem; }
+.study__role { margin: 0 0 1.5rem; color: #d6d6d6; line-height: 1.6; }
+.study__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.study__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.study__section { padding: 2rem 0 0; }
+.study__section h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+.study__section > p { margin: 0; color: #c8c8c8; line-height: 1.7; }
+.study__built { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+.study__built li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: #c8c8c8;
+  line-height: 1.6;
+}
+.study__built li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.study__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
+.study__card {
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+.study__card h4 { margin: 0 0 0.4rem; color: #fff; font-size: 0.98rem; }
+.study__card p { margin: 0; color: #9a9a9a; font-size: 0.9rem; line-height: 1.55; }
+.study__note {
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #777;
+  font-size: 0.88rem;
+}
+@media (max-width: 600px) {
+  .study { padding: 3rem 1.35rem 3rem; }
+  .study__close { margin: -1.75rem -0.5rem 0 0; }
 }

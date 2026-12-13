@@ -1,11 +1,13 @@
-import { motion } from 'framer-motion';
+import { useCallback, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { CASE_STUDIES, SHIPPED_SITES, PERSONAL_DETAILS } from '../constants';
 import SectionHead, { LogoRow } from './SectionHead';
+import CaseStudyPanel from './CaseStudyPanel';
 
 const hostOf = (url) => new URL(url).hostname.replace(/^www\./, '');
 
-const CaseStudy = ({ work, index }) => (
+const CaseStudy = ({ work, index, onOpen }) => (
   <motion.article
     className="case"
     initial={{ opacity: 0, y: 24 }}
@@ -23,6 +25,11 @@ const CaseStudy = ({ work, index }) => (
     <div className="case__foot">
       <LogoRow ids={work.logos} />
       <div className="case__links">
+        {work.study && (
+          <button type="button" className="case__study" onClick={() => onOpen(work)}>
+            Case study <FiArrowUpRight />
+          </button>
+        )}
         {work.live && (
           <a href={work.live} target="_blank" rel="noopener noreferrer">
             {work.status === 'Development preview' ? 'Preview' : 'Live'} <FiArrowUpRight />
@@ -40,7 +47,11 @@ const CaseStudy = ({ work, index }) => (
   </motion.article>
 );
 
-const Work = () => (
+const Work = () => {
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
+
+  return (
   <section id="work" className="section">
     <div className="container section__inner">
       <SectionHead
@@ -51,7 +62,7 @@ const Work = () => (
 
       <div className="cases">
         {CASE_STUDIES.map((work, i) => (
-          <CaseStudy key={work.title} work={work} index={i} />
+          <CaseStudy key={work.title} work={work} index={i} onOpen={setOpen} />
         ))}
       </div>
 
@@ -76,7 +87,9 @@ const Work = () => (
         </ul>
       </div>
     </div>
+    <AnimatePresence>{open && <CaseStudyPanel key={open.title} work={open} onClose={close} />}</AnimatePresence>
   </section>
-);
+  );
+};
 
 export default Work;
