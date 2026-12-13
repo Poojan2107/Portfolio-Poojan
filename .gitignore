@@ -30,3 +30,6 @@ commit-report-*.txt
 *.njsproj
 *.sln
 *.sw?
+
+# Local resume source (contains personal contact details)
+resume.tex
