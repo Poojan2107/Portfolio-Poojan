@@ -140,9 +140,9 @@ export const EXPERIENCE = [
     org: 'Oneverce',
     url: 'https://www.onevercesolution.in/',
     role: 'Co-Founder & Full-Stack Developer',
-    period: '2025 — 2026',
+    period: '2025 — Present',
     kind: 'Co-founded',
-    summary: 'Web and AI studio co-founded with college peers, delivering client builds alongside studies.',
+    summary: 'Web and AI studio co-founded with college peers. I still take on freelance client builds through it, alongside my role at 13 UTOPiA.',
     points: [
       'Travebie: AI travel planner for a tourism business. Next.js, Gemini-based intent detection, PostgreSQL via Prisma on Neon / Supabase, Playwright tests and an Expo companion app.',
       'Built the parArc Design Studio and OneVerce Solutions websites.',
