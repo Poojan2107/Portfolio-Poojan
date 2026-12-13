@@ -217,7 +217,7 @@ export const CASE_STUDIES = [
   {
     title: 'KaryaUp',
     tagline: 'All-in-one business management platform with an AI agent',
-    context: 'Full-Stack Developer · KaryaUp',
+    context: 'Product · KaryaUp',
     status: 'Live',
     body: 'I\'m the main engineer on the product website. It runs on AWS in multiple languages, with a blog platform and admin editor, first-party analytics, region-aware pricing, and an AI assistant that streams its answers.',
     logos: ['react', 'nodejs', 'mongodb', 'aws', 'openai'],
@@ -231,7 +231,7 @@ export const CASE_STUDIES = [
     context: 'Client work · 13UTOPiA',
     status: 'Client project',
     body: 'Built from scratch at 13UTOPiA, from Figma designs to production-ready Next.js pages. I owned the site architecture and navigation, the Home, Quarry and Mining sections, the AI assistant interface, and a page structure designed for search and AI answer engines.',
-    scope: ['Figma → Next.js App Router', 'Navigation & mega-menu architecture', 'Home, Quarry & Mining sections', 'AI assistant interface', 'SEO · AEO · GEO structure', 'Responsive enterprise layouts'],
+    scope: ['Figma → Next.js', 'Mega-menu navigation', 'Home, Quarry, Mining', 'AI assistant UI', 'SEO · AEO · GEO', 'Responsive layouts'],
     logos: ['nextjs', 'typescript', 'react', 'tailwind', 'figma'],
     featured: true,
   },
@@ -249,7 +249,7 @@ export const CASE_STUDIES = [
   {
     title: 'OpenBridge',
     tagline: 'AI onboarding platform for open-source newcomers',
-    context: 'Runner-up · Build with AI (ADC × GDG)',
+    context: 'Hackathon · Runner-up',
     status: 'Live',
     body: 'Recommends repositories from a skill profile, explains complex GitHub issues with Gemini, reviews code and generates a step-by-step contribution roadmap.',
     logos: ['react', 'typescript', 'express', 'prisma', 'postgresql', 'gemini'],
@@ -259,7 +259,7 @@ export const CASE_STUDIES = [
   {
     title: 'NeuralCredit',
     tagline: 'Explainable credit-risk assessment',
-    context: 'Personal · TechXtreme 2025',
+    context: 'Personal · TechXtreme',
     status: 'Live',
     body: 'Random Forest credit-risk model served from Python behind an Express API, with a React dashboard showing which inputs drove each assessment.',
     logos: ['python', 'scikitlearn', 'react', 'express'],
