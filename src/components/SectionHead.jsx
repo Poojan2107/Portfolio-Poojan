@@ -1,6 +1,8 @@
 import { logo, STACK } from '../constants';
 
-const nameOf = (id) => STACK.find((t) => t.id === id)?.name ?? id;
+// Logos used on project cards that are not in the Stack section.
+const EXTRA_NAMES = { threejs: 'Three.js', payload: 'Payload CMS', shopify: 'Shopify', whatsapp: 'WhatsApp Cloud API', i18next: 'i18next' };
+const nameOf = (id) => STACK.find((t) => t.id === id)?.name ?? EXTRA_NAMES[id] ?? id;
 
 const SectionHead = ({ index, title, note }) => (
   <div className="section-head">
