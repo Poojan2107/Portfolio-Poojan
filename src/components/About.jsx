@@ -18,14 +18,25 @@ const About = () => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
         </div>
-        <dl className="about__facts">
-          {ABOUT.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <aside className="about__side">
+          <img
+            className="about__photo"
+            src="/assets/poojan-mono.webp"
+            alt="Poojan P. Shrivastav"
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+          <dl className="about__facts">
+            {ABOUT.facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </motion.div>
     </div>
   </section>
