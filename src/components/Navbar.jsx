@@ -23,7 +23,7 @@ const Navbar = ({ onOpenResume }) => {
     { name: 'EXPERIENCE', href: '#experience' },
     { name: 'WORK', href: '#work' },
     { name: 'STACK', href: '#skills' },
-    { name: 'RESUME', href: '#resume', isAction: true },
+    { name: 'RESUME', href: '/Poojan-Shrivastav-Resume.pdf', isAction: true },
     { name: 'CONTACT', href: '#contact' },
   ];
 
