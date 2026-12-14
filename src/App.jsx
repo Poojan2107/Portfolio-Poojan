@@ -58,7 +58,9 @@ const SectionBrackets = () => {
 
 function App() {
   // Play the intro once per browser session, and never for reduced-motion users.
+  // At build time (prerender) there is no window: render the content, not the intro.
   const [showIntro, setShowIntro] = useState(() =>
+    typeof window !== 'undefined' &&
     !sessionStorage.getItem('introSeen') &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -219,8 +221,8 @@ function App() {
                             LET'S BUILD SOMETHING EXTRAORDINARY
                         </motion.div>
 
-                        {/* Top Half of the text */}
-                        <motion.h1 
+                        {/* Top Half of the text (decorative duplicate) */}
+                        <motion.div aria-hidden="true" 
                             variants={{
                                 idle: { y: 0 },
                                 hover: { y: '-3vw' }
@@ -241,10 +243,10 @@ function App() {
                               zIndex: 2
                           }}>
                               POOJAN
-                          </motion.h1>
+                          </motion.div>
 
                         {/* Bottom Half of the text */}
-                        <motion.h1 
+                        <motion.div 
                             variants={{
                                 idle: { y: 0 },
                                 hover: { y: '3vw' }
@@ -266,7 +268,7 @@ function App() {
                               userSelect: 'none'
                           }}>
                               POOJAN
-                          </motion.h1>
+                          </motion.div>
                       </motion.div>
 
                   </div>

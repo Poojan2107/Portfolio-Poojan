@@ -33,3 +33,4 @@ commit-report-*.txt
 
 # Local resume source (contains personal contact details)
 resume.tex
+dist-server
