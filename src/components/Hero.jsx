@@ -17,7 +17,7 @@ const Hero = ({ onOpenResume }) => {
       }}
     >
       {/* Massive Abstract Typography Background */}
-      <div
+      <div aria-hidden="true"
         style={{
           position: 'absolute',
           top: '50%',
@@ -33,7 +33,7 @@ const Hero = ({ onOpenResume }) => {
           opacity: 0.04,
         }}
       >
-        <h1
+        <div
           style={{
             fontSize: '25vw',
             margin: '-5vw 0',
@@ -45,8 +45,8 @@ const Hero = ({ onOpenResume }) => {
           }}
         >
           POOJAN
-        </h1>
-        <h1
+        </div>
+        <div
           style={{
             fontSize: '25vw',
             margin: '-5vw 0',
@@ -59,7 +59,7 @@ const Hero = ({ onOpenResume }) => {
           }}
         >
           SHRIVASTAV
-        </h1>
+        </div>
       </div>
 
       <div
@@ -109,9 +109,10 @@ const Hero = ({ onOpenResume }) => {
             Full-Stack Product Engineer · AI
           </motion.p>
 
-          {/* Name */}
+          {/* Name: one heading, two animated lines */}
+          <h1 style={{ margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ overflow: 'hidden', padding: '0 1rem', position: 'relative' }}>
-            <motion.h1
+            <motion.span
               variants={{
                 hidden: { y: '100%', opacity: 0 },
                 visible: { y: 0, opacity: 1, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
@@ -132,6 +133,9 @@ const Hero = ({ onOpenResume }) => {
               }}
             >
               <motion.span
+                aria-hidden="true"
+                className="hero-shimmer"
+                data-text="POOJAN"
                 animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
                 transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
                 style={{
@@ -149,15 +153,12 @@ const Hero = ({ onOpenResume }) => {
                   zIndex: 2,
                   pointerEvents: 'none',
                 }}
-              >
-                POOJAN
-              </motion.span>
+              />
               POOJAN
-            </motion.h1>
-          </div>
-
+            </motion.span>
+          </div>{' '}
           <div style={{ overflow: 'hidden', padding: '0 1rem', position: 'relative' }}>
-            <motion.h1
+            <motion.span
               variants={{
                 hidden: { y: '100%', opacity: 0 },
                 visible: { y: 0, opacity: 1, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
@@ -175,8 +176,9 @@ const Hero = ({ onOpenResume }) => {
               }}
             >
               P. SHRIVASTAV
-            </motion.h1>
+            </motion.span>
           </div>
+          </h1>
 
           {/* Short Description */}
           <motion.p

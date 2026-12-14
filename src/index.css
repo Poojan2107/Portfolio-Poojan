@@ -1021,3 +1021,6 @@ body {
   .study { padding: 3rem 1.35rem 3rem; }
   .study__close { margin: -1.75rem -0.5rem 0 0; }
 }
+
+/* Hero name shimmer: the overlay text comes from CSS so the heading reads the name once. */
+.hero-shimmer::before { content: attr(data-text); }
