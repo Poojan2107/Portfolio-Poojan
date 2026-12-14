@@ -1024,3 +1024,9 @@ body {
 
 /* Hero name shimmer: the overlay text comes from CSS so the heading reads the name once. */
 .hero-shimmer::before { content: attr(data-text); }
+
+/* Fixed side rails (socials, vertical email): desktop only. On smaller screens they sit over
+   content and tap targets; the same links are in the Contact section. */
+@media (max-width: 1100px) {
+  .side-rail { display: none !important; }
+}

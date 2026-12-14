@@ -104,7 +104,7 @@ function App() {
               <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
               
               {/* Left Persistent Socials */}
-              <motion.div 
+              <motion.div className="side-rail"
                  initial={{ opacity: 0, x: -50 }}
                  animate={{ opacity: 1, x: 0 }}
                  transition={{ duration: 1, delay: 0.5 }}
@@ -130,7 +130,7 @@ function App() {
               </motion.div>
 
               {/* Right Persistent Email */}
-              <motion.div 
+              <motion.div className="side-rail"
                  initial={{ opacity: 0, x: 50 }}
                  animate={{ opacity: 1, x: 0 }}
                  transition={{ duration: 1, delay: 0.5 }}
