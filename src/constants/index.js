@@ -409,7 +409,6 @@ export const SHIPPED_SITES = [
   { name: 'HN Safal', sector: 'Real estate', url: 'https://www.hnsafal.com/' },
   { name: 'Zersey', sector: 'Fashion e-commerce', url: 'https://zersey.in/' },
   { name: 'The Diet Diary', sector: 'Nutrition & health', url: 'https://thedietdiary.in/' },
-  { name: 'Valeris Taxes', sector: 'US tax advisory', url: 'https://valeris-taxes.vercel.app/' },
   { name: '13UTOPiA', sector: 'Digital agency', url: 'https://13utopia.com/' },
   { name: 'parArc Design Studio', sector: 'Architecture & interiors', url: 'https://www.pararcdesignstudio.in/' },
   { name: 'OneVerce Solutions', sector: 'Web & AI agency', url: 'https://www.onevercesolution.in/' },
