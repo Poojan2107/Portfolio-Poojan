@@ -59,12 +59,12 @@ const HeroicIntro = ({ onComplete }) => {
     // Phase 2: Snap screen open
 
     const finish = () => {
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
         onComplete();
     };
     const t1 = setTimeout(() => setPhase(1), 1300);
     const t2 = setTimeout(() => setPhase(2), 1700);
-    const t3 = setTimeout(finish, 2500);
+    const t3 = setTimeout(finish, 2900);
 
     // Any click, key or scroll skips the intro.
     const skip = () => finish();
@@ -72,7 +72,7 @@ const HeroicIntro = ({ onComplete }) => {
     skipEvents.forEach((e) => window.addEventListener(e, skip, { once: true }));
 
     return () => {
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
         clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
         skipEvents.forEach((e) => window.removeEventListener(e, skip));
     };
@@ -81,7 +81,7 @@ const HeroicIntro = ({ onComplete }) => {
   return (
     <AnimatePresence>
       {(phase < 3) && (
-        <div style={{
+        <div aria-hidden="true" style={{
             position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
             zIndex: 99999, display: 'flex', pointerEvents: 'none', overflow: 'hidden'
         }}>
@@ -200,12 +200,12 @@ const HeroicIntro = ({ onComplete }) => {
                    }}
                 >
                     {/* Glitch Overlay Effect */}
-                    <motion.h1 
+                    <motion.div 
                         animate={phase === 1 ? { x: [-2, 2, -2], opacity: [0.8, 1, 0.8] } : {}}
                         transition={{ duration: 0.1, repeat: phase === 1 ? Infinity : 0 }}
                         style={{ 
                             fontFamily: 'var(--font-code)', 
-                            fontSize: 'max(2rem, 6vw)',
+                            fontSize: 'max(1.25rem, 6vw)',
                             color: '#ffffff',
                             letterSpacing: '0.4vw', 
                             margin: 0, 
@@ -216,17 +216,17 @@ const HeroicIntro = ({ onComplete }) => {
                         }}
                     >
                        <ScrambleText text="POOJAN P SHRIVASTAV" />
-                    </motion.h1>
+                    </motion.div>
 
                     {/* Shadow Echo behind text */}
-                    <h1 style={{ 
+                    <div style={{ 
                         position: 'absolute', top: 2, left: 2, zIndex: 1,
-                        fontFamily: 'var(--font-code)', fontSize: 'max(2rem, 6vw)',
+                        fontFamily: 'var(--font-code)', fontSize: 'max(1.25rem, 6vw)',
                         color: 'rgba(255,255,255,0.05)',
                         letterSpacing: '0.4vw', margin: 0, fontWeight: '900', lineHeight: 1.1, whiteSpace: 'nowrap', opacity: 0.3
                     }}>
                        POOJAN P SHRIVASTAV
-                    </h1>
+                    </div>
                     
                     <motion.div
                        initial={{ opacity: 0 }}

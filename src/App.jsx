@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from 'react-icons/fa';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -74,12 +74,9 @@ function App() {
   return (
     <div className="App">
       <Analytics />
-       <AnimatePresence mode='wait'>
-        {showIntro ? (
-          <HeroicIntro key="intro" onComplete={endIntro} />
-        ) : (
+      {/* The intro is an overlay: the page is always mounted beneath it, for speed and for crawlers. */}
+      {showIntro && <HeroicIntro onComplete={endIntro} />}
           <motion.div
-            key="content"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
@@ -120,10 +117,10 @@ function App() {
                      mixBlendMode: 'difference'
                  }}
               >
-                 <a href={PERSONAL_DETAILS.social.github} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: '1.2rem', transition: 'transform 0.3s' }} className="hover:scale-125">
+                 <a aria-label="GitHub" href={PERSONAL_DETAILS.social.github} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: '1.2rem', transition: 'transform 0.3s' }} className="hover:scale-125">
                      <FaGithub />
                  </a>
-                 <a href={PERSONAL_DETAILS.social.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: '1.2rem', transition: 'transform 0.3s' }} className="hover:scale-125">
+                 <a aria-label="LinkedIn" href={PERSONAL_DETAILS.social.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: '1.2rem', transition: 'transform 0.3s' }} className="hover:scale-125">
                      <FaLinkedin />
                  </a>
                  <div style={{ width: '1px', height: '100px', background: 'rgba(255,255,255,0.4)', marginTop: '0.5rem' }}></div>
@@ -304,8 +301,6 @@ function App() {
               </footer>
               <EntwicklerEgg />
           </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

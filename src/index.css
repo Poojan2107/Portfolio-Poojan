@@ -181,7 +181,7 @@ body {
 .section-head__index {
   font-family: var(--font-code);
   font-size: 0.85rem;
-  color: #555;
+  color: #8a8a8a;
   letter-spacing: 2px;
 }
 .section-head h2 {
@@ -1030,3 +1030,42 @@ body {
 @media (max-width: 1100px) {
   .side-rail { display: none !important; }
 }
+
+/* Ambient background (ReactiveBackground.jsx) */
+.bg-void, .bg-particles, .bg-light__grid { position: fixed; inset: 0; pointer-events: none; }
+.bg-void { z-index: -3; background: var(--bg-primary); }
+.bg-particles { z-index: -2; }
+.bg-particles span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.1;
+  animation: bg-float 20s linear infinite;
+}
+@keyframes bg-float {
+  50% { transform: translateY(-10vh); opacity: 0.4; }
+}
+.bg-light__grid {
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 4vw 4vw, 4vw 4vw, 4px 4px;
+  -webkit-mask-image: radial-gradient(circle 400px at var(--px, 0px) var(--py, 0px), black 0%, transparent 100%);
+  mask-image: radial-gradient(circle 400px at var(--px, 0px) var(--py, 0px), black 0%, transparent 100%);
+}
+.bg-light__spot {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+  transform: translate(calc(var(--px, 0px) - 200px), calc(var(--py, 0px) - 200px));
+  pointer-events: none;
+}
+@media (hover: none), (pointer: coarse) { .bg-light { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bg-particles span { animation: none; } }
